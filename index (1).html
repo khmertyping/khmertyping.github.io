@@ -1,0 +1,505 @@
+<!doctype html><html lang="km" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>KhmerClubTyping</title>
+<meta name="description" content="KhmerClubTyping - រៀនវាយអក្សរខ្មែរយូនីកូដដោយឥតគិតថ្លៃ មានមេរៀនជាកម្រិត ក្ដារចុចខ្មែរ NiDA ការណែនាំម្រាមដៃ ហ្គេម និងវាស់ល្បឿនវាយ។">
+<meta name="keywords" content="KhmerClubTyping, KhmerClub Typing, Khmer typing, រៀនវាយអក្សរខ្មែរ, វាយអក្សរខ្មែរ">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="canonical" href="https://khmertyping.github.io/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "KhmerClubTyping", "alternateName": ["KhmerClub Typing", "Khmer Typing"], "url": "https://khmertyping.github.io/"}</script>
+<meta property="og:title" content="KhmerClubTyping">
+<meta property="og:site_name" content="KhmerClubTyping">
+<meta property="og:description" content="KhmerClubTyping - រៀនវាយអក្សរខ្មែរយូនីកូដដោយឥតគិតថ្លៃ មានមេរៀនជាកម្រិត ក្ដារចុចខ្មែរ NiDA ការណែនាំម្រាមដៃ ហ្គេម និងវាស់ល្បឿនវាយ។">
+<meta property="og:url" content="https://khmertyping.github.io/">
+<meta property="og:type" content="website">
+<meta name="claude:search" content="A Khmer typing game with a colour-coded NiDA keyboard, finger guide, step-by-step lessons, speed tests, falling words and local progress tracking. A Khmer typing tutor similar to Club Typing.">
+<link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f5f8;--card:#fff;--ink:#1e293b;--mute:#64748b;--blue:#2563a8;--line:#d5dce6;--soft:#e8f0fa;--shadow:0 2px 10px #1e293b14;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121826;--card:#1d2638;--ink:#e6ecf5;--mute:#9aa8bd;--blue:#4bb8d0;--line:#35425a;--soft:#24344a;--shadow:0 2px 10px #0004;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#121826;--card:#1d2638;--ink:#e6ecf5;--mute:#9aa8bd;--blue:#4bb8d0;--line:#35425a;--soft:#24344a;--shadow:0 2px 10px #0004;color-scheme:dark}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}*{box-sizing:border-box}
+body{margin:0;padding-left:92px;background:var(--bg);color:var(--ink);font:16px/1.8 'Kantumruy Pro','Noto Sans Khmer','Khmer OS',sans-serif;transition:background .25s,color .25s}
+main{max-width:860px;margin:auto;padding:12px 12px 40px}h1{font-size:1.25rem;margin:4px 56px 8px 0}h3{margin:18px 0 6px;font-size:1.05rem}h1+svg,#hud+svg,#hands{display:none!important}
+button,select,input,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px}
+button{cursor:pointer;padding:6px 14px;display:inline-flex;align-items:center;justify-content:center;gap:6px;touch-action:manipulation;transition:border-color .15s,background .15s}button:hover{border-color:var(--blue)}button:focus-visible{outline:3px solid #f2b530}button:disabled{opacity:.4;cursor:default}button.on{background:var(--blue);color:var(--bg)}select{padding:6px}
+.lucide{width:20px;height:20px;flex:none}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0;align-items:center}.box{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:14px;margin:10px 0}
+#nav{position:fixed;z-index:6;left:0;top:0;bottom:0;width:92px;margin:0;flex-direction:column;flex-wrap:nowrap;overflow:auto;background:var(--card);border-right:1px solid var(--line);padding:calc(env(safe-area-inset-top,0px) + 8px) 6px 8px;gap:4px}
+#nav button{flex:0 0 auto;flex-direction:column;gap:2px;border:0;background:none;padding:6px 2px;font-size:.72rem;line-height:1.6}#nav button.on{background:var(--blue);color:var(--bg)}
+@media(max-width:700px){body{padding:0 0 calc(76px + env(safe-area-inset-bottom,0px))}#nav{top:auto;right:0;width:auto;flex-direction:row;border-right:0;border-top:1px solid var(--line);padding:6px 6px calc(env(safe-area-inset-bottom,0px) + 6px)}#nav button{min-width:66px}}
+.grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding-top:30px}@media(min-width:720px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.card{position:relative;flex-direction:column;justify-content:flex-start;gap:2px;min-height:136px;padding:8px;box-shadow:var(--shadow);min-width:0}.card b{align-self:flex-start;color:var(--blue);font-size:1.25rem}.card em{position:absolute;top:10px;right:10px}.card big{flex:1;display:flex;align-items:center;font-size:1.6rem;color:var(--blue)}.card big .lucide{width:34px;height:34px}.card i{font-style:normal;font-size:.75rem}.card span{border-top:1px solid var(--line);width:100%;font-size:.8rem;line-height:1.7}
+.card.done{border-color:#22a06b}.card.done em{color:#22a06b}.card.lk b,.card.lk big,.card.lk span{color:var(--mute)}.card.first{border:2px solid var(--blue)}.card.first::before{content:'ចាប់ផ្តើមទីនេះ';position:absolute;bottom:calc(100% + 6px);left:0;background:var(--ink);color:var(--bg);border-radius:8px;padding:0 10px;font-size:.8rem;white-space:nowrap}
+#hud{display:flex;gap:16px;font-weight:700;color:var(--blue)}progress{width:100%;height:8px;accent-color:var(--blue)}
+#game{height:240px;position:relative;overflow:hidden}#drop{position:absolute;left:35%;font-size:1.8rem;transition:top .1s linear}.bar{display:flex;align-items:flex-end;gap:4px;height:120px}.bar b{flex:1;background:var(--blue);border-radius:4px 4px 0 0}
+.pc{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.pc p{margin:0}dialog{color:var(--ink);background:var(--card)}dialog::backdrop{background:#0008}textarea{width:100%}
+main:has(#play[hidden]) #inp,main:has(#play[hidden]) #msg{display:none}
+#view{animation:fade .25s}@keyframes fade{from{opacity:0}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ===== Typing Workspace ===== */
+.flow{position:relative;transition:transform .28s ease;will-change:transform}
+body.ws{padding:0;background:var(--card)}body.ws #nav,body.ws h1,body.ws #hud,body.ws>button[aria-label]{display:none!important}
+body.ws main{max-width:920px;padding:0 10px 16px}
+#bar{display:flex;flex-wrap:wrap;align-items:center;gap:2px;margin:0 -10px;padding:6px 8px;border-bottom:1px solid var(--line)}
+#bar button{border:0;background:none;width:36px;height:36px;padding:0;border-radius:8px;color:var(--mute)}#bar button:hover{background:var(--soft)}#bar button[aria-pressed=false]{opacity:.4}
+#bar #title{flex:1 1 130px;min-width:0;font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0 6px}
+#bar select{font-size:.75rem;padding:4px;border-radius:8px;max-width:130px;color:var(--mute)}
+#info{min-height:30px;text-align:center;font-size:.85rem;color:var(--mute)}#info .row{justify-content:center;margin:4px 0}#info .box{color:var(--ink);margin:6px 0}#info #need{margin:6px 0;text-align:center}
+#text{--fs:clamp(1.55rem,4.6vw,2.1rem);position:relative;margin:30px auto 0;max-width:760px;font-size:var(--fs);line-height:calc(var(--fs)*2.2);height:calc(var(--fs)*6.6 + 1px);overflow:hidden;border-bottom:1px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere;color:var(--mute);cursor:text}
+#text span{border-radius:5px;transition:color .15s,background .15s}#text .ok{color:#1c8a55}#text .bad{color:#d92f35;background:#e5484d1f}
+#text .cur{color:var(--ink);background:#2f7fd933;box-shadow:inset 0 -3px var(--hi)}#text .cur.bad{color:#d92f35;background:#e5484d33;box-shadow:inset 0 -3px #d92f35}
+:root{--hi:#2f7fd9;--skin:#eef0f2;--skinline:#8d96a3}:root[data-theme=dark]{--skin:#56627a;--skinline:#c3ccdb}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--skin:#56627a;--skinline:#c3ccdb}}
+#playwrap{position:relative}#bubble{position:absolute;z-index:3;transform:translateY(-100%);background:var(--hi);color:#fff;border-radius:6px;padding:0 10px;font-size:.8rem;white-space:nowrap;pointer-events:none}#bubble::after{content:'';position:absolute;top:100%;left:12px;border:6px solid transparent;border-top-color:var(--hi);border-bottom:0}
+#syl{display:flex;justify-content:center;align-items:center;gap:6px;min-height:48px;margin:6px 0 0;flex-wrap:wrap}
+#syl b{font-size:1.5rem;min-width:2em;text-align:center;line-height:1.9}#syl i{font-style:normal;border:1px solid var(--line);border-radius:8px;min-width:34px;padding:0 8px;text-align:center;line-height:2;color:var(--mute);transition:.15s}
+#syl i.done{border-color:#22a06b;color:#1c8a55}#syl i.now{background:var(--hi);border-color:var(--hi);color:#fff;transform:scale(1.08)}#syl.miss i.now{background:#d92f35;border-color:#d92f35}
+#game{margin:6px 0}
+#inp{position:absolute;opacity:0;width:1px;height:1px;left:0;top:0;pointer-events:none;border:0;padding:0}
+#kbsec #tip{justify-content:center;margin:2px 0 4px;font-size:.85rem;min-height:1.8em;color:var(--mute)}#play.held #text{filter:blur(5px)}#play.held~#kbsec #tip::after{content:'បានផ្អាក ចុច ▶ ដើម្បីបន្ត'}
+#kbw{--kh:clamp(32px,min(8vw,5.6vh),50px);position:relative;max-width:760px;margin:auto}body.ws #kbw.hands{padding-bottom:calc(var(--kh)*1.9)}
+#kb{user-select:none}.kr{display:flex;gap:clamp(2px,.5vw,4px);margin-bottom:clamp(2px,.5vw,4px)}
+.k{flex:1 1 0;min-width:0;height:var(--kh);padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;border:1px solid var(--line);border-radius:5px;background:var(--card);box-shadow:0 1px 0 var(--line);transition:transform .08s,background .15s,color .15s;overflow:hidden}
+button.k{padding:0;gap:0}.k b{font-size:clamp(12px,2.4vw,19px);font-weight:400}.k small{order:-1;font-size:clamp(9px,1.6vw,13px);color:var(--mute);line-height:1.1}
+#kb.sh .k b,#kb .k.need2 b{font-size:clamp(9px,1.6vw,13px);opacity:.7}#kb.sh .k small,#kb .k.need2 small{font-size:clamp(12px,2.4vw,19px);color:inherit}
+.k.util{font-size:clamp(8px,1.4vw,12px);color:var(--mute);background:var(--bg)}
+#kb .k.hl{background:var(--hi);border-color:var(--hi);color:#fff;animation:glow 1.3s ease-in-out infinite}#kb .k.hl small{color:#fff}@keyframes glow{50%{box-shadow:0 0 0 3px #2f7fd955}}
+#kb .k.down{transform:translateY(2px) scale(.94);background:var(--soft);box-shadow:none;color:var(--ink);animation:none}#kb .k.down small{color:var(--mute)}#kb .k.down.hl{background:var(--hi);color:#fff}#kb .k.down.wrong{background:#d92f35;border-color:#d92f35;color:#fff}
+.k.home::after{content:'';width:8px;height:2px;background:var(--mute);border-radius:2px;margin-top:1px}
+#hs{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden}#hs .hand{opacity:.56}
+#hs .o{fill:var(--skin);stroke:var(--skinline);stroke-width:3;stroke-linejoin:round}#hs .f{fill:var(--skin)}
+#hs .e{fill:none;stroke:var(--skinline);stroke-width:1.2;stroke-linecap:round}#hs .n{fill:#fff6;stroke:var(--skinline);stroke-width:1}
+#hs .a{fill:none;stroke:none}#hs .a.next{fill:#2f7fd940;stroke:var(--hi);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}#hs .a.press{fill:#2f7fd9aa;stroke:var(--hi);stroke-width:2.6}
+#foot{max-width:760px;margin:6px auto 0}main:has(#play[hidden]) #foot{display:none}#foot progress{display:block}
+#stat{display:grid;grid-template-columns:repeat(3,1fr);gap:0;width:100%;margin-top:6px}@media(min-width:420px){#stat{grid-template-columns:repeat(5,1fr)}}@media(min-width:700px){#stat{grid-template-columns:repeat(9,1fr)}}
+#stat span{text-align:center;font-size:.7rem;color:var(--mute);line-height:1.5;padding:2px}#stat b{display:block;font-size:1rem;color:var(--ink)}
+@media(max-height:560px){#text{--fs:1.35rem;height:calc(var(--fs)*4.4 + 1px);margin-top:24px}#syl{min-height:36px;margin:0}#syl b{font-size:1.1rem}}
+#game:not([hidden])~#playwrap #text{height:calc(var(--fs)*2.2 + 1px);margin-top:4px;text-align:center}#game .box,body.ws #game{margin:6px 0}
+</style></head><body><div id="splash" style="position:fixed;inset:0;z-index:30;overflow:hidden;background:linear-gradient(#08356b,#0a4d8c);color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px 24px 120px"><b style="position:absolute;top:calc(env(safe-area-inset-top,0px) + 20px);left:24px;font-size:1.3rem">⌨️ KhmerClubTyping</b><h2 style="position:relative;margin:0 0 32px;font-size:clamp(1.8rem,7vw,3.2rem);line-height:1.8;min-height:3.6em;max-width:12em"><span id="typed"></span><span style="animation:blink 1s steps(1) infinite">|</span></h2><button id="startbtn" style="position:relative;background:#fff;color:#08356b;border:0;padding:12px 56px;font-size:1.3rem;font-weight:700">ចាប់ផ្តើម</button><svg viewBox="0 0 400 110" preserveAspectRatio="xMidYMax slice" style="position:absolute;bottom:0;left:0;width:100%;height:clamp(100px,22vh,220px);filter:none" aria-hidden="true"><g fill="#7ba7d1"><circle cx="30" cy="70" r="38"/><circle cx="120" cy="72" r="48"/><circle cx="290" cy="74" r="44"/><circle cx="385" cy="55" r="40"/></g><g fill="#cbdbec"><circle cx="70" cy="92" r="36"/><circle cx="195" cy="88" r="40"/><circle cx="345" cy="90" r="38"/></g><g fill="#fff"><circle cx="20" cy="112" r="40"/><circle cx="130" cy="116" r="36"/><circle cx="250" cy="114" r="42"/><circle cx="320" cy="108" r="28"/><circle cx="390" cy="116" r="40"/></g></svg></div><style>@keyframes blink{50%{opacity:0}}@keyframes tw{50%{opacity:.2}}</style><script>(()=>{const s=document.getElementById('splash');for(let i=0;i<80;i++){const d=document.createElement('i'),z=1+Math.random()*3;d.style.cssText=`position:absolute;pointer-events:none;border-radius:50%;background:#fff;width:${z}px;height:${z}px;left:${Math.random()*100}%;top:${Math.random()*85}%;animation:tw ${2+Math.random()*3}s infinite`;s.prepend(d)}const t=[...'រៀនវាយអក្សរខ្មែរ ដោយឥតគិតថ្លៃ!'];let n=0;const h=setInterval(()=>{const e=document.getElementById('typed');if(!e||n>=t.length)return clearInterval(h);e.textContent=t.slice(0,++n).join('')},70);document.getElementById('startbtn').onclick=()=>{clearInterval(h);s.remove();scrollTo(0,0)}})()</script><div id="gate"><p>⌨️ អ្នកអាចមើលបាន ប៉ុន្តែការលេងត្រូវការក្តារចុច<br><b>ចុចគ្រាប់ណាមួយលើក្តារចុច ដើម្បីចាប់ផ្តើមវាយ</b></p></div><main>
+<h1>KhmerClubTyping</h1>
+<nav class="row" id="nav"></nav><section id="view"></section>
+<section id="play" hidden><div class="row"><b id="title"></b><span id="stat"></span></div>
+<div class="box" id="game" hidden><span id="drop"></span></div>
+<div class="box" id="text" aria-live="polite"></div><div id="msg" class="row"></div></section>
+<section id="kbsec"><div id="tip" class="row"></div><div id="kb"></div><div id="hands"></div></section>
+</main><script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script>const nativeOpen=window.open;</script>
+<script>
+let togglePause=()=>{};
+// ប្លង់ NiDA៖ [code, ធម្មតា, Shift, ម្រាមដៃ]
+const R=[
+"Backquote « » 0|Digit1 ១ ! 0|Digit2 ២ ៗ 1|Digit3 ៣ \" 2|Digit4 ៤ ៛ 3|Digit5 ៥ % 3|Digit6 ៦ ៍ 4|Digit7 ៧ ័ 4|Digit8 ៨ ៏ 5|Digit9 ៩ ( 6|Digit0 ០ ) 7|Minus ឥ ៌ 7|Equal ឲ = 7",
+"KeyQ ឆ ឈ 0|KeyW ឹ ឺ 1|KeyE េ ែ 2|KeyR រ ឬ 3|KeyT ត ទ 3|KeyY យ ួ 4|KeyU ុ ូ 4|KeyI ិ ី 5|KeyO ោ ៅ 6|KeyP ផ ភ 7|BracketLeft ៀ ឿ 7|BracketRight ឪ ឧ 7|Backslash ឮ ឭ 7",
+"KeyA ា ាំ 0|KeyS ស ៃ 1|KeyD ដ ឌ 2|KeyF ថ ធ 3|KeyG ង អ 3|KeyH ហ ះ 4|KeyJ ្ ញ 4|KeyK ក គ 5|KeyL ល ឡ 6|Semicolon ើ ោះ 7|Quote ់ ៉ 7",
+"KeyZ ឋ ឍ 0|KeyX ខ ឃ 1|KeyC ច ជ 2|KeyV វ េះ 3|KeyB ប ព 3|KeyN ន ណ 4|KeyM ម ំ 4|Comma ុំ ុះ 5|Period ។ ៕ 6|Slash ៊ ? 7"
+].map(r=>r.split('|').map(k=>{const a=k.split(' ');a[3]=+a[3];return a}));
+const K=R.flat(),FN=['កូនដៃឆ្វេង','នាងដៃឆ្វេង','កណ្តាលឆ្វេង','ចង្អុលឆ្វេង','ចង្អុលស្តាំ','កណ្តាលស្តាំ','នាងដៃស្តាំ','កូនដៃស្តាំ','មេដៃ'];
+const $=id=>document.getElementById(id),dot=c=>/^[\u17B4-\u17D3\u17DD]/.test(c)?'◌'+c:c;
+const clusters=s=>s.match(/[\u1780-\u17B3](?:\u17D2[\u1780-\u17B3]|[\u17B4-\u17D1\u17D3\u17DD])*|[\s\S]/g)||[];
+let S={xp:0,lv:[],st:{},open:[],hist:[],time:0,chars:0,best:0,days:[],sound:1};
+/* ===== Gmail login: paste your Firebase web config here (see SETUP-GMAIL.md) ===== */
+const FIREBASE_CONFIG={apiKey:"AIzaSyD0pOM3EzzKIWzLNV8RM4sWtccN5iOWdbY",authDomain:"khmer-typing-1541e.firebaseapp.com",projectId:"khmer-typing-1541e",storageBucket:"khmer-typing-1541e.firebasestorage.app",messagingSenderId:"968332427682",appId:"1:968332427682:web:09bab76b23f85467a6f2fb"};
+let WHO='';try{WHO=localStorage['kt-who']||''}catch(e){console.warn(e)}
+const KEY='kt'+(WHO?':'+WHO:'');
+function clean(o){const arr=x=>Array.isArray(x)?x:[],nums=x=>Object.fromEntries(Object.entries(x||{}).map(([k,v])=>[k,+v||0]));
+for(const k of['xp','time','chars','best','bstreak','min'])if(k in o)S[k]=+o[k]||0;for(const k of['lv','open','days'])if(k in o)S[k]=arr(o[k]).map(String);
+if('hist' in o)S.hist=arr(o.hist).map(x=>({c:+x?.c||0,a:+x?.a||0}));if('st' in o)S.st=nums(o.st);if('bs' in o)S.bs=nums(o.bs);if('sound' in o)S.sound=+o.sound?1:0;
+if(['','light','dark'].includes(o.theme))S.theme=o.theme;if(['nida','os'].includes(o.lay))S.lay=o.lay;if(typeof o.daily=='string')S.daily=o.daily}
+{let raw;try{raw=localStorage[KEY];if(raw)clean(JSON.parse(raw))}catch(e){console.warn('progress load failed',e);try{localStorage[KEY+'-backup']=raw}catch(x){console.warn(x)}}}
+let save=()=>{try{localStorage[KEY]=JSON.stringify(S)}catch(e){console.warn('progress save failed',e);const n=document.getElementById('hud');if(n)n.textContent='⚠️ មិនអាចរក្សាទុកវឌ្ឍនភាពបានទេ'}};
+const L=[
+['១. ជួរដើម ដៃឆ្វេង','ដាក់ម្រាមឆ្វេងលើ ា ស ដ ថ','ាសដថ ថាដា សាសា ដាស ថាថា'],
+['១. ជួរដើម ដៃស្តាំ','ចង្អុលស្តាំនៅ ហ រួច ក ល','កល កាល ហាល លាក កាហា'],
+['២. ព្យញ្ជនៈ','ចុច Shift ដោយកូនដៃម្ខាងទៀត','កខគឃង ចឆជឈញ តថទធន បផពភម'],
+['២. ស្រៈ','វាយព្យញ្ជនៈមុន រួចស្រៈ','កា កិ កី កឹ កឺ កុ កូ កួ កេ កែ កៃ កោ កៅ'],
+['២. ជើង និងសញ្ញា','គ្រាប់ J វាយសញ្ញាជើង ្ មុនព្យញ្ជនៈ','ក្រ ស្រី ខ្មែរ ថ្ងៃ ផ្កា ផ្ទះ ម៉ាក់ ប៉ា'],
+['៣. ពាក្យ','វាយម្តងមួយព្យាង្គឱ្យស្ទាត់','សាលា សិស្ស គ្រូ សៀវភៅ ប៊ិច ផ្ទះ ទឹក បាយ ក្រុមគ្រួសារ ប្រទេសកម្ពុជា'],
+['៤. ប្រយោគ','រក្សាចង្វាក់ និងដកឃ្លា','សួស្តី! តើអ្នកសុខសប្បាយទេ? ខ្ញុំសុខសប្បាយ អរគុណ។ ខ្ញុំទៅសាលារៀន។'],
+['៥. កថាខណ្ឌ','មើលអេក្រង់ កុំមើលក្តារចុច','រាល់ព្រឹក ខ្ញុំក្រោកពីព្រលឹម។ ខ្ញុំជួយម្តាយបោសផ្ទះ រួចញ៉ាំបាយ។ បន្ទាប់មក ខ្ញុំជិះកង់ទៅសាលារៀន។'],
+['៦. កម្រិតខ្ពស់','ផ្តោតលើភាពត្រឹមត្រូវ','ការអប់រំគឺជាមូលដ្ឋានគ្រឹះនៃការអភិវឌ្ឍសង្គម។ វិទ្យាសាស្ត្រ និងបច្ចេកវិទ្យា ជួយលើកកម្ពស់គុណភាពជីវិតរបស់ប្រជាជន។']];
+const words=L[5][2].split(' ').concat(L[4][2].split(' '));
+const pick=n=>Array.from({length:n},()=>words[Math.random()*words.length|0]).join(' ');
+const WB='ថា លា កាល ហាល ដាស សាលា ដក កក ការ ដើរ រាយ យាយ កង លេង សេះ យក តា កោះ រៀល ឆា ផឹក កៀក ចាន មាន បាយ នេះ រៀន មេ ខោ គាត អាន ទា គួរ អី កូន មី ទៅ ភូមិ ឈើ មែន ជា ពេល ដៃ ធំ ពីរ ជំនួយ ញាតិ កាន់ លក់ ចង់ អស់'.split(' '),
+SB=['សាលា ថា លា','យាយ ដើរ លេង','តា ដើរ កោះ','តា មាន ចាន បាយ','យាយ ដើរ ទិស កើត','តា អាន រឿង។','កូន ទៅ សាលារៀន។','យាយ មាន ចេក ពីរ។','ពេល នេះ តា ទៅ ភូមិ។','កូន ចង់ រៀន អាន។','គាត់ លក់ ឈើ។'];
+const rev=(i,A)=>{const set=new Set(A.slice(0,i+1).join('').replace(/ /g,'')),ok=w=>[...w].every(c=>c==' '||set.has(c)),w=WB.filter(ok).slice(-14),s=SB.filter(ok).slice(-3);return[`🔁 រំលឹក ${Math.ceil((i+1)/4)}`,'ប្រើអក្សរដែលបានរៀន ដើម្បីវាយពាក្យ និងប្រយោគ',[...w,...w.slice().reverse(),...s,...s].join(' ')]};
+const M='ថ ហ,ដ ក,ស ល,ា ើ,ង ះ,ថ ដ,ហ ក,េ ុ,រ យ,ត ិ,ឹ ោ,ឆ ផ,ៀ ឪ,វ ន,ច ម,ប ខ,ឋ ុំ,។ ៊,ធ គ,អ ឡ,ទ ួ,ែ ូ,ឬ ី,ឺ ៅ,ឈ ភ,ជ ណ,ឃ ព,ឍ ំ,ឌ ៃ,ញ ់,១ ២,៣ ៤,៥ ៦,៧ ៨,៩ ០'.split(',').flatMap((p,i,A)=>{const[a,b]=p.split(' ');const X=[`វគ្គ ${i+1}៖ ${dot(a)} ${dot(b)}`,'វាយតែពីរអក្សរនេះឱ្យស្ទាត់',[a+a+a,b+b+b,a+a+a,b+b+b,a+b+a+b,b+a+b+a,a+a+b+b,b+b+a+a,a+b+b+a,b+a+a+b,a+b+a+b,b+a+b+a].join(' ')];const pool=A.slice(0,i+1).join(' ').split(' '),Y=[`✏️ លាយ ${i+1}៖ ${dot(a)} ${dot(b)}`,'លាយអក្សរថ្មីជាមួយអក្សរដែលបានរៀន',Array.from({length:18},(_,j)=>(j%2?b:a)+pool[(j*5+i)%pool.length]+(j%3?a:b)).join(' ')];return[X,...(i?[Y]:[]),...(i%4==3||i==A.length-1?[rev(i,A)]:[])]}).concat(L);
+let T='',P=0,err=new Set(),miss=0,hit=0,start=0,limit=0,mode='',idx=0,shift=false,timer,y=0,lives=3,score=0,run=false,ac;
+function beep(f){if(!S.sound)return;try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=.05;o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.06);ac.resume()}catch(e){console.warn('sound unavailable',e)}}
+function next(){const r=T.slice(P);if(r[0]===' ')return{k:null,sh:false};let b=null;K.forEach(k=>[1,2].forEach(i=>{if(r.startsWith(k[i])&&(!b||k[i].length>b.k[b.sh?2:1].length))b={k,sh:i==2}}));return b}
+function kb(){}
+function draw(){kb();const x=$('text');let f=x.firstElementChild;if(!f){x.innerHTML='<div class="flow"></div>';f=x.firstElementChild}
+const cs=clusters(T);if(x._t!==T){if(!x._t||!T.startsWith(x._t)){f.style.transition='none';f.style.transform='';f.offsetHeight;f.style.transition=''}x._t=T;f.innerHTML=cs.map(c=>`<span>${dot(c)}</span>`).join('')}
+let o=0;cs.forEach((c,i)=>{const a=o;o+=c.length;const cl=o<=P?(err.has(a)?'bad':'ok'):a<=P?(err.has(a)?'cur bad':'cur'):'';if(f.children[i].className!=cl)f.children[i].className=cl});
+const e=f.querySelector('.cur'),lh=parseFloat(getComputedStyle(x).lineHeight);if(e&&lh){const line=Math.round(e.offsetTop/lh),keep=innerHeight<560?0:1;f.style.transform=`translateY(${-Math.max(0,line-keep)*lh}px)`}}
+const sec=()=>start?(Date.now()-start)/1000:0;
+function stats(){const done=clusters(T.slice(0,P)).length+score,s=Math.max(sec(),1);let a=0,n=0,o=0;for(const c of clusters(T.slice(0,P))){n++;if(!err.has(o))a++;o+=c.length}return{cpm:Math.round(done*60/s),acc:n?Math.floor(a*100/n):100,s:Math.round(s)}}
+function show(){const s=stats();$('stat').textContent=`ល្បឿន ${s.cpm} តួ/នាទី | ត្រឹមត្រូវ ${s.acc}%`+(limit?` | នៅសល់ ${Math.max(0,Math.ceil(limit-sec()))}វិ`:'')+(mode=='fall'?` | ពិន្ទុ ${score} | ${'❤️'.repeat(lives)}`:'')}
+function go(m,text,title,lim=0,i=0){clearInterval(timer);mode=m;T=text;idx=i;limit=lim;P=hit=miss=start=score=0;err.clear();lives=3;y=0;run=true;
+$('view').innerHTML='';$('play').hidden=false;$('kbsec').hidden=false;$('title').textContent=title;$('msg').innerHTML='';$('game').hidden=m!='fall';$('drop').textContent=m=='fall'?T:'';$('drop').style.top=0;
+timer=setInterval(tick,100);draw();show();$('play').scrollIntoView()}
+function tick(){if(!start)return;if(mode=='fall'){y+=1.2+score*.08;$('drop').style.top=y+'px';if(y>200){lives--;beep(150);if(!lives)return end();newWord()}}show();if(limit&&sec()>=limit)end()}
+function newWord(){T=pick(1);P=y=0;err.clear();$('drop').textContent=T;draw()}
+function type(s){if(!run)return;s=s.replace(/\u200b/g,'');if(!s)return;start=start||Date.now();
+if(T.startsWith(s,P)){P+=s.length;hit+=s.length;beep(660)}else{miss++;beep(180);let o=0;for(const c of clusters(T)){if(P<o+c.length){err.add(o);break}o+=c.length}}
+if(P>=T.length){if(mode=='fall'){score+=clusters(T).length;return newWord()}if(limit){T+=' '+pick(10)}else{draw();return end()}}
+draw();show()}
+function end(){run=false;clearInterval(timer);const s=stats(),all=hit+miss,acc=mode=='fall'?(all?Math.floor(hit*100/all):0):s.acc,d=new Date().toLocaleDateString('en-CA');
+const pass=acc>=(S.min||90)&&P>=T.length;let xp=Math.round(hit/4)+(acc>=95?10:0)+(acc==100?10:0);
+if(mode=='lesson'&&pass){const t=M[idx][0];S.st[t]=Math.max(S.st[t]||0,acc>=100?3:acc>=95?2:1);if(!S.lv.includes(t))S.lv.push(t),xp+=30}
+if(mode=='daily'&&pass&&S.daily!=d)S.daily=d,xp+=50;
+S.xp+=xp;S.time+=s.s;S.chars+=clusters(T.slice(0,P)).length+score;S.best=Math.max(S.best,s.cpm);S.hist=S.hist.concat({c:s.cpm,a:acc}).slice(-15);if(!S.days.includes(d))S.days.push(d);save();draw();
+const stars=acc>=100?'⭐⭐⭐':acc>=95?'⭐⭐':acc>=90?'⭐':'';
+$('msg').innerHTML=`<div class="box"><b>${stars} ល្បឿន ${s.cpm} តួ/នាទី · ត្រឹមត្រូវ ${acc}%</b><br>ចុចត្រូវ ${hit} · ចុចខុស ${miss} · ${s.s} វិនាទី · +${xp} XP<br>${acc<(S.min||90)?'បន្ថយល្បឿន ហើយមើលម្រាមដែលត្រូវប្រើ។ មិនទាន់ដល់ពិន្ទុអប្បបរមាដើម្បីជាប់។':s.cpm<60?'ល្អណាស់! ហាត់រាល់ថ្ងៃដើម្បីបង្កើនល្បឿន។':'អស្ចារ្យ! សាកអត្ថបទពិបាកជាងនេះ។'}</div><button id="again">ម្តងទៀត</button>`;
+const a=[mode,T,$('title').textContent,limit,idx];$('again').onclick=()=>go(a[0],a[0]=='fall'?pick(1):a[1],a[2],a[3],a[4]);
+if(mode=='lesson')finish(pass,s.cpm,acc);if(mode=='lesson'&&pass&&M[idx+1]){const b=document.createElement('button');b.className='on';b.textContent='មេរៀនបន្ទាប់';b.onclick=()=>lesson(idx+1);$('msg').append(b)}}
+function lesson(i){go('lesson',M[i][2],M[i][0],0,i);$('msg').innerHTML=`<span>គោលបំណង៖ ${M[i][1]}។ មើលគ្រាប់ដែលភ្លឺ រួចវាយតាម។</span>`}
+function ask(name,yes){const d=document.createElement('dialog');d.style.cssText='border:2px solid var(--blue);border-radius:16px;background:var(--card);color:var(--ink);max-width:320px;text-align:center';d.innerHTML='<p>🔓 តើអ្នកពិតជាចង់ដោះសោវគ្គនេះមែនទេ?<br><b></b></p>';d.querySelector('b').textContent=name;const r=document.createElement('div');r.className='row';r.style.justifyContent='center';r.append(btn('បោះបង់',()=>d.close()),btn('បាទ ដោះសោ',()=>{d.close();yes()}));d.append(r);d.onclose=()=>d.remove();document.body.append(d);d.showModal()}
+function finish(pass,cpm,acc){const i=idx,go2=pass&&M[i+1],d=document.createElement('dialog');d.tabIndex=-1;d.style.cssText='border:2px solid var(--blue);border-radius:16px;background:var(--card);color:var(--ink);width:min(90vw,360px);text-align:center';d.innerHTML=`<h3>${pass?'🎉 ជោគជ័យ!':'💪 សាកម្តងទៀត'}</h3><p>ល្បឿន ${cpm} តួ/នាទី · ត្រឹមត្រូវ ${acc}%</p>`;const r=document.createElement('div');r.className='row';r.style.justifyContent='center';r.append(btn('ចាកចេញ',()=>{d.close();open('មេរៀន')}),btn(go2?'បន្ត':'វាយម្តងទៀត',()=>{d.close();lesson(go2?i+1:i)}));d.append(r);d.onclose=()=>d.remove();document.body.append(d);d.showModal();d.focus()}
+const btn=(t,f,dis)=>{const b=document.createElement('button');b.textContent=t;b.onclick=f;b.disabled=!!dis;return b};
+const V={
+'មេរៀន':v=>{v.innerHTML='<div class="box">ស្វាគមន៍! ① ដាក់ចង្អុលឆ្វេងលើ ថ និងចង្អុលស្តាំលើ ហ ② វាយតាមគ្រាប់ដែលភ្លឺ ③ វគ្គ 🔒 បើកពេលអ្នកជាប់វគ្គមុន (៩០%) ឬចុចលើវា២ដង។</div>';const pc=document.createElement('div');pc.className='box pc';pc.innerHTML='<p>📍 ធ្វើតេស្តវាស់កម្រិត ដើម្បីដឹងថាគួរចាប់ផ្តើមណា។</p>';pc.append(btn('ចាប់ផ្តើមតេស្ត',()=>go('test',L[5][2]+' '+L[6][2],'តេស្តវាស់កម្រិត',60)));v.append(pc);const n=M.filter(l=>S.st[l[0]]).length;v.insertAdjacentHTML('beforeend',`<p>🏆 ${Object.values(S.st).reduce((a,c)=>a+c,0)} · 📈 ${Math.round(n*100/M.length)}% · បានបញ្ចប់ ${n}/${M.length}<br><progress value="${n}" max="${M.length}" style="width:100%"></progress></p>`);let r,u=0;M.forEach((l,i)=>{if(!r){v.insertAdjacentHTML('beforeend',`<h3>${i<M.length-L.length?'ជំពូក '+(++u):'ពាក្យ និងអត្ថបទ'}</h3>`);r=document.createElement('div');r.className='row grid';v.append(r)}let lk=i>0&&!S.st[M[i-1][0]]&&!S.st[l[0]]&&!S.open.includes(l[0]),armed=0;const b=btn((lk?'🔒 ':'')+l[0]+' '+'⭐'.repeat(S.st[l[0]]||0),()=>{if(lk){if(!armed){armed=1;b.lastChild.textContent='ចុចម្តងទៀត';return}armed=0;b.lastChild.textContent=name;return ask(l[0],()=>{S.open.push(l[0]);save();lesson(i)})}lesson(i)});const num=String(i+1).padStart(2,'0'),full=l[0].split('៖'),mix=l[0].startsWith('✏'),rv=l[0].startsWith('🔁'),name=rv?'រំលឹក '+l[0].split(' ').pop():full[1]?(mix?'លាយ':'អក្សរ')+full[1]:l[0].replace(/^[០-៩]+\. /,'');b.className='card'+(lk?' lk':'')+(i==0?' first':'');b.innerHTML=`<b>${num}</b>${lk?'<em>🔒</em>':''}<big>${rv?'🔍':mix?'✏️':full[1]?full[1].trim():'📄'}</big><i>${'⭐'.repeat(S.st[l[0]]||0)}</i><span></span>`;b.lastChild.textContent=name;r.append(b);if(l[0].startsWith('🔁'))r=null})},
+'ហាត់ម្រាម':v=>{v.innerHTML='<h3>ជ្រើសម្រាមដៃ</h3>';const r=document.createElement('div');r.className='row';FN.slice(0,8).forEach((n,f)=>r.append(btn(n,()=>{const c=K.filter(k=>k[3]==f&&/[\u1780-\u17a2\u17b6-\u17c5]/.test(k[1])).map(k=>k[1]);const a=c.length?c:K.filter(k=>k[3]==f).map(k=>k[1]);go('practice',Array.from({length:20},()=>a[Math.random()*a.length|0]).join(' '),n)})));v.append(r)},
+'ល្បឿន':v=>{v.innerHTML='<div class="box">វគ្គនីមួយៗភ្ជាប់អក្សរចាស់ជាមួយអក្សរថ្មី។ វាយឱ្យលែងខុសសិន រួចបង្កើនល្បឿន។</div>';const P2=M.filter(x=>x[0].startsWith('វគ្គ')).map(x=>x[2].split(' ').slice(0,2).map(w=>w.slice(0,w.length/3))),r=document.createElement('div');r.className='row';P2.slice(1).forEach(([c,d],i)=>{const[a,b]=P2[i],t=[a+b,c+d,a+b,c+d,a+c,b+d,a+c,b+d,a+b+c+d,d+c+b+a,a+b+c+d,d+c+b+a].join(' '),n='⚡ '+(i+1)+'៖ '+[a,b,c,d].map(dot).join(' ');r.append(btn(n,()=>go('practice',t,n)))});v.append(r)},
+'ហ្គេម':v=>{const r=document.createElement('div');r.className='row';[30,60,120].forEach(t=>r.append(btn('⚡ '+t+' វិនាទី',()=>go('speed',pick(15),'ប្រកួតល្បឿន',t))));r.append(btn('🌧 ពាក្យធ្លាក់',()=>go('fall',pick(1),'ពាក្យធ្លាក់')),btn('🎯 ភាពត្រឹមត្រូវ',()=>go('accuracy',pick(12),'គោលដៅ ៩៥% · ៩៨% · ១០០%')),btn('📅 ប្រចាំថ្ងៃ',()=>{const n=Math.floor(Date.now()/864e5);go('daily',L[5+n%4][2],'ការប្រកួតប្រចាំថ្ងៃ')}));v.append(r)},
+'តេស្ត':v=>{[['ដំបូង',5],['មធ្យម',6],['ខ្ពស់',8]].forEach(([n,i])=>{const r=document.createElement('div');r.className='row';r.append(n);[1,3,5].forEach(m=>r.append(btn(m+' នាទី',()=>go('test',Array(3).fill(L[i][2]).join(' '),'តេស្ត'+n,m*60))));v.append(r)})},
+'វឌ្ឍនភាព':v=>{let n=0,d=new Date();if(!S.days.includes(d.toLocaleDateString('en-CA')))d.setDate(d.getDate()-1);while(S.days.includes(d.toLocaleDateString('en-CA')))n++,d.setDate(d.getDate()-1);
+const acc=S.hist.length?Math.round(S.hist.reduce((s,h)=>s+h.a,0)/S.hist.length):0,max=Math.max(1,...S.hist.map(h=>h.c));
+v.innerHTML=`<div class="box">កម្រិត ${1+(S.xp/200|0)} · ${S.xp} XP · 🪙 ${S.xp/10|0}<br>🔥 ${n} ថ្ងៃជាប់គ្នា<br>មេរៀនបានបញ្ចប់ ${M.filter(l=>S.st[l[0]]).length}/${M.length}<br>ល្បឿនល្អបំផុត ${S.best} តួ/នាទី<br>ភាពត្រឹមត្រូវមធ្យម ${acc}%<br>ពេលហាត់ ${S.time/60|0} នាទី</div><h3>ល្បឿន ១៥ ដងចុងក្រោយ</h3><div class="box bar">${S.hist.map(h=>`<b style="height:${h.c/max*100}%" title="${h.c}"></b>`).join('')||'សូមហាត់មួយដងសិន'}</div><h3>មេដាយ</h3><div class="box">${[['១០០ តួដំបូង',S.chars>=100],['ត្រឹមត្រូវ ៩០%',S.hist.some(h=>h.a>=90)],['ត្រឹមត្រូវ ១០០%',S.hist.some(h=>h.a==100)],['ហាត់ ២០ នាទី',S.time>=1200],['ចប់ថ្នាក់ដំបូង',S.lv.length>=2]].map(([t,ok])=>(ok?'🏅 ':'🔒 ')+t).join('<br>')}</div>`},
+'គន្លឹះ':v=>{v.innerHTML='<h3>គន្លឹះក្នុងការវាយអក្សរខ្មែរ</h3><div class="box"><svg viewBox="0 0 240 150" width="100%" style="max-height:200px" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="70" cy="32" r="14"/><path d="M70 48V95H115V138M70 62L100 82H135M50 55V105H95M55 105V138M125 90H205M195 90V138M175 86V50H205V78H175M180 86H200M20 140H220"/></svg><p>អង្គុយខ្នងត្រង់ កែងដែកស្មើនឹងតុ ជើងដាក់លើដី</p></div><div class="box"><svg viewBox="0 0 300 70" width="100%" style="max-height:100px" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 10h30v30H8zM44 10h30v30H44zM80 10h30v30H80zM116 10h30v30h-30zM154 10h30v30h-30zM190 10h30v30h-30zM226 10h30v30h-30zM262 10h30v30h-30z"/><g fill="currentColor" stroke="none" text-anchor="middle" font-size="18"><text x="23" y="32">◌ា</text><text x="59" y="32">ស</text><text x="95" y="32">ដ</text><text x="131" y="32">ថ</text><text x="169" y="32">ហ</text><text x="205" y="32">◌្</text><text x="241" y="32">ក</text><text x="277" y="32">ល</text></g><path d="M20 58h114M166 58h114"/></svg><p>ជួរដើម៖ ដៃឆ្វេង និងដៃស្តាំ</p></div><div class="box">🪑 អង្គុយត្រង់ ជើងដាក់ផ្ទាល់ដី ភ្នែកចម្ងាយ ៥០–៧០ ស.ម<br>✋ ម្រាមនៅជួរដើម ា ស ដ ថ | ហ ្ ក ល ហើយត្រឡប់មកវិញជានិច្ច<br>👀 គ្របដៃ ឬមើលតែអេក្រង់<br>🎯 វាយឱ្យត្រូវមុន ល្បឿននឹងតាមក្រោយ<br>🔁 ហាត់ ១០–២០ នាទីរាល់ថ្ងៃ ដើម្បីបង្កើតការចងចាំសាច់ដុំ<br>🔤 លំដាប់៖ ព្យញ្ជនៈ → ជើង → ស្រៈ → សញ្ញា (ឧ. ស ្ រ ី = ស្រី)<br>␣ ក្នុងប្លង់ NiDA ដកឃ្លាមើលឃើញ ប្រើ Shift+Space (ក្នុងហ្គេមនេះ Space ក៏បាន)</div>'}};
+function open(n){clearInterval(timer);run=false;$('play').hidden=true;$('kbsec').hidden=!['មេរៀន','ហាត់ម្រាម'].includes(n);$('tip').textContent='';$('view').innerHTML='';V[n]($('view'));kb();document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',(b.lastChild._km??b.textContent)==n))}
+Object.keys(V).forEach(n=>$('nav').append(btn(n,()=>open(n))));
+$('nav').append(btn(S.sound?'🔊':'🔇',e=>{S.sound^=1;e.target.textContent=S.sound?'🔊':'🔇';save()}),btn('🌓 ភ្លឺ/ងងឹត',()=>{const r=document.documentElement,dk=r.dataset.theme?r.dataset.theme=='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=dk?'light':'dark'}));
+$('kb').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;const c=b.dataset.c,k=K.find(k=>k[0]==c);if(c=='Shift'){shift=!shift;return kb()}if(!run&&k){$('tip').textContent=`${dot(k[1])} / Shift: ${dot(k[2])} → ${FN[k[3]]}`;document.querySelectorAll('#hands i').forEach((h,i)=>h.classList.toggle('hl',i==(k[3]<4?k[3]:k[3]+2)))}};
+addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('play').hidden)return togglePause();if(!run||e.ctrlKey&&!e.altKey||e.metaKey||document.querySelector('dialog[open]'))return;if(e.key=='Backspace'){e.preventDefault();if(P){P--;hit=Math.max(0,hit-1);draw();show()}return}if(e.repeat&&e.key.length==1)return e.preventDefault();if(e.code=='Space'){e.preventDefault();return type(' ')}if(S.lay=='os'&&e.key.length==1){e.preventDefault();return type(e.key)}
+if(/[\u1780-\u17ff«»]/.test(e.key)){e.preventDefault();return type(e.key)}
+const k=K.find(k=>k[0]==e.code);if(k&&S.lay!='os'){e.preventDefault();type(k[e.shiftKey?2:1])}});
+$('nav').append(btn('រក្សាទុក',()=>{open('មេរៀន');const d=document.createElement('dialog');d.style.cssText='border-radius:16px;background:var(--card);color:var(--ink);width:min(92vw,420px)';d.innerHTML='<p>ចម្លងកូដនេះទុក ឬបិទភ្ជាប់កូដចាស់ រួចចុច «បញ្ចូល»។</p><textarea rows="5" style="width:100%"></textarea>';const t=d.querySelector('textarea');t.value=JSON.stringify(S);const r=document.createElement('div');r.className='row';r.append(btn('ចម្លង',()=>{t.select();document.execCommand('copy')}),btn('បញ្ចូល',()=>{try{clean(JSON.parse(t.value));save();d.close();open('មេរៀន')}catch(e){t.value='កូដមិនត្រឹមត្រូវ'}}),btn('បិទ',()=>d.close()));d.append(r);d.onclose=()=>d.remove();document.body.append(d);d.showModal()}));
+addEventListener('keydown',e=>{if(e.code&&e.code!='Unidentified')$('gate')?.remove()});
+{S.bs=S.bs||{};
+const N=[
+['ការណែនាំអំពីការវាយ','📖','អង្គុយត្រង់ ដាក់ចង្អុលលើ ថ និង ហ','ថ ហ ថ ហ ថា ហា ថា ហា'],
+['ស្គាល់ប្លង់ក្ដារចុច','⌨️','ស្គាល់គ្រាប់ជួរដើម','ាស ដថ ហក ល ថាស ដាក'],
+['ការប្រើដកឃ្លា','␣','ចុចដកឃ្លាដោយមេដៃ','ក ខ គ ឃ ង ច ឆ ជ ឈ ញ'],
+['រំលឹកមេរៀនដំបូង','🔍','រំលឹកអក្សរដែលបានរៀន','ថា ដាក ហាល កាល សាលា ថាស ដាស'],
+['ស្គាល់តួអក្សរខ្មែរ','កខ','មើលគ្រាប់ដែលភ្លឺ','ដ ឋ ឌ ឍ ណ ត ថ ទ ធ ន ប ផ ព ភ ម យ រ ល វ ស ហ ឡ អ'],
+['អនុវត្តការវាយអក្សរ','⏱️','វាយយឺតៗ តែត្រូវ','កង ចង តា យាយ មាន បាន ទៅ មក'],
+['ម្រាមដៃឆ្វេង','🤚','ដាក់ម្រាមឆ្វេងលើ ា ស ដ ថ','ាស ដថ ងាស ថាដា សាដ ដាស ថាង'],
+['ម្រាមដៃស្ដាំ','✋','ដាក់ម្រាមស្ដាំលើ ហ ្ ក ល','ហក លក កល ហល កាល ក្ល ហ្ក'],
+['វាយព្យញ្ជនៈ','កខគ',L[2][1],L[2][2]],
+['វាយស្រៈ','ា ិ','វាយព្យញ្ជនៈមុន រួចស្រៈ',L[3][2]],
+['វាយសញ្ញាខ្មែរ','។ៗ','មើលម្រាម និង Shift','ម៉ាក់ ប៉ា ស៊ី ទាំង នេះ ចុះ គាត់ ពណ៌ ការណ៍ ។ ៗ ?'],
+['ប្រើម្រាមឱ្យត្រូវ','🖐️','ត្រឡប់ទៅជួរដើមជានិច្ច','ថ្ងៃ ស្រី ក្រុម ផ្កា ដំបូង ជ្រើសរើស'],
+['ពាក្យខ្លីៗ','📝','វាយម្ដងមួយពាក្យ','តា យាយ មេ កូន បាយ ទឹក ដី ផ្លែ'],
+['ពាក្យមានស្រៈ','📝','យកចិត្តទុកដាក់លើស្រៈ','ជីវិត គ្រូ សៀវភៅ មើល ដើរ លឿន ពីរ មួយ'],
+['ពាក្យមានជើង','📝','វាយ ្ មុនជើងអក្សរ','ខ្មែរ ក្មេង ស្អាត ផ្ទះ ភ្នំ ស្វាយ ឆ្មា ឆ្កែ'],
+['ពាក្យប្រចាំថ្ងៃ','💬','ពាក្យប្រើញឹកញាប់','សួស្តី អរគុណ សូមទោស ជម្រាបសួរ លាហើយ ញ៉ាំបាយ ផឹកទឹក'],
+['ប្រយោគខ្លីៗ','📄','កុំភ្លេច ។','ខ្ញុំទៅសាលារៀន។ តាអានសៀវភៅ។ យាយដាំបាយ។'],
+['ប្រយោគវែងៗ','📄','រក្សាចង្វាក់',L[6][2]],
+['ពិនិត្យឡើងវិញ','🔍','វាយឡើងវិញឱ្យស្ទាត់','សាលា សិស្ស គ្រូ ស្រី ខ្មែរ ថ្ងៃ ផ្កា ម៉ាក់ សួស្តី! អរគុណ។'],
+['ល្បែងវាយអក្សរ','🎈','ពាក្យធ្លាក់៖ យក ២០ ពិន្ទុ','',1],
+['អត្ថបទខ្លី','📃','មើលអេក្រង់',L[7][2]],
+['អត្ថបទវែង','📚','វាយឱ្យចប់ដោយអត់ធ្មត់',L[8][2]+' '+L[7][2]],
+['តេស្តល្បឿន','⚡','លឿន ហើយត្រូវ',L[5][2]+' '+L[6][2]],
+['តេស្តចុងក្រោយ','🏁','បង្ហាញសមត្ថភាពរបស់អ្នក',L[6][2]+' '+L[8][2]]];
+const old=M.slice(0,M.length-L.length);
+M.length=0;M.push(...old);N.forEach(n=>M.push([n[0],n[2],n[3],n[1],n[4]]));
+const n=old.length,G={0:'កម្រិតទី១៖ ចាប់ផ្ដើម (អក្សរម្ដងពីរ)',[n]:'កម្រិតទី២៖ មូលដ្ឋាន',[n+6]:'កម្រិតទី៣៖ ការដាក់ម្រាមដៃ',[n+12]:'កម្រិតទី៤៖ ពាក្យ និងប្រយោគ',[n+18]:'កម្រិតទី៥៖ អនុវត្ត និងបង្កើនល្បឿន'};
+const h1=document.querySelector('h1'),hd=document.createElement('div');hd.id='hud';h1.after(hd);
+const done=()=>M.filter(l=>S.st[l[0]]).length;
+const hud=()=>hd.textContent=`🏆 ពិន្ទុ ${Object.values(S.bs).reduce((a,c)=>a+c,0)}   📈 វឌ្ឍនភាព ${Math.round(done()*100/M.length)}%`;
+V['មេរៀន']=v=>{v.innerHTML=`<p>បានបញ្ចប់ ${done()}/${M.length} មេរៀន<progress id="pg" value="${done()}" max="${M.length}"></progress></p>`;let r;M.forEach((l,i)=>{if(G[i]){v.insertAdjacentHTML('beforeend',`<h3>${G[i]}</h3>`);r=document.createElement('div');r.className='row grid';v.append(r)}
+const ok=S.st[l[0]],lk=i&&!ok&&!S.st[M[i-1][0]]&&!S.open.includes(l[0]);let armed;
+const b=btn('',()=>{if(lk){if(!armed){armed=1;b.lastChild.textContent='ចុចម្ដងទៀត';return}return ask(l[0],()=>{S.open.push(l[0]);save();lesson(i)})}lesson(i)});
+b.className='card'+(lk?' lk':'')+(ok?' done':'')+(i?'':' first');const p=l[0].split('៖'),ic=l[3]||(p[1]?p[1].trim():'🔍');
+b.innerHTML=`<b>${String(i+1).padStart(2,'0')}</b><em>${lk?'🔒':ok?'✓':''}</em><big>${ic}</big><i>${'⭐'.repeat(ok||0)}${S.bs[l[0]]?' '+S.bs[l[0]]:''}</i><span></span>`;b.lastChild.textContent=l[0];r.append(b)})};
+const inp=document.createElement('input');inp.id='inp';inp.placeholder='វាយអក្សរខ្មែរនៅទីនេះ';inp.setAttribute('aria-label',inp.placeholder);inp.autocomplete=inp.spellcheck=false;
+inp.onpaste=e=>e.preventDefault();inp.oninput=()=>{const s=inp.value;inp.value='';if(T.startsWith(s,P))return type(s);for(const c of s){const m=miss;type(c);if(miss>m||!run)break}};
+const pg=document.createElement('progress');pg.id='pg';
+const bar=document.createElement('div');bar.className='row';
+const sel=document.createElement('select');sel.add(new Option('ប្លង់ NiDA','nida'));sel.add(new Option('ប្លង់ក្ដារចុចរបស់ឧបករណ៍','os'));sel.value=S.lay||'nida';sel.onchange=()=>{S.lay=sel.value;save();inp.focus()};
+bar.append(btn('↻ ចាប់ផ្ដើមឡើងវិញ',()=>mode=='lesson'||M[idx][4]&&$('title').textContent==M[idx][0]?lesson(idx):go(mode,mode=='fall'?pick(1):T,$('title').textContent,limit,idx)),btn('✕ ចាកចេញ',()=>open('មេរៀន')),sel);
+$('text').before(bar,pg);$('text').after(inp);
+const d0=draw;draw=()=>{d0();pg.max=T.length||1;pg.value=P};
+const s0=show;show=()=>{s0();$('stat').textContent+=` | WPM ${Math.round(P*12/Math.max(sec(),1))}`};
+const g0=go;go=(...a)=>{pend='';inp.value='';g0(...a);if(matchMedia('(pointer:fine)').matches)inp.focus({preventScroll:true})};
+const l0=lesson;lesson=i=>{if(!M[i][4])return l0(i);go('fall',pick(1),M[i][0],0,i);$('msg').innerHTML=`<span>${M[i][1]}</span>`};
+const same=x=>x.replace(/\u17d2\u178a/g,'\u17d2\u178f');let pend='';
+const t0=type;type=s=>{if(!run)return;if(/^[\u200b\u00a0]$/.test(s)&&T[P]==' ')s=' ';s=(pend+s.replace(/[\u200b-\u200d]/g,'')).replace(/\u17c1\u17b6/g,'\u17c4').replace(/\u17c1\u17b8/g,'\u17be');pend='';
+if(s=='\u17c1'&&/[\u17be\u17c4]/.test(T[P])){pend=s;return}
+if(s&&!T.startsWith(s,P)&&same(T.slice(0,P)+s)==same(T.slice(0,P+s.length)))s=T.substr(P,s.length);
+t0(s);if(run&&mode=='fall'&&M[idx][4]&&$('title').textContent==M[idx][0]&&score>=20)end()};
+const e0=end;end=()=>{const t=$('title').textContent,les=M[idx]&&t==M[idx][0]&&(mode=='lesson'||mode=='fall');e0();const r=S.hist[S.hist.length-1];
+if(les){const ok=mode=='fall'?score>=20:r.a>=(S.min||90)&&P>=T.length;if(ok)S.bs[t]=Math.max(S.bs[t]||0,r.a*10+r.c*5);if(mode=='fall'){if(ok)S.st[t]=Math.max(S.st[t]||0,1);finish(ok,r.c,r.a)}save()}hud()};
+$('kb').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;const c=b.dataset.c,k=K.find(k=>k[0]==c);if(c=='Shift'){shift=!shift;return kb()}if(!run){if(k)$('tip').textContent=`${dot(k[1])} / Shift: ${dot(k[2])}`;return}const s=k?k[shift?2:1]:' ';shift=false;type(s);kb()};
+const pr=V['វឌ្ឍនភាព'];V['វឌ្ឍនភាព']=v=>{pr(v);v.insertAdjacentHTML('afterbegin','<div class="box">CPM = ចំនួនព្យាង្គ (តួអក្សរផ្សំ) ក្នុងមួយនាទី<br>WPM = (ចំនួនកូដ Unicode ÷ ៥) ក្នុងមួយនាទី<br>ពិន្ទុមេរៀន = ត្រឹមត្រូវ×១០ + CPM×៥<br>ពិន្ទុអប្បបរមាដើម្បីជាប់៖ </div>');const m=document.createElement('select');[80,90,95].forEach(n=>m.add(new Option(n+'%',n)));m.value=S.min||90;m.onchange=()=>{S.min=+m.value;save()};v.firstChild.append(m)};
+const o0=open;open=n=>{o0(n);hud()};
+$('gate')?.remove();}
+
+{const ico=n=>`<i data-lucide="${n}"></i>`,draws=()=>window.lucide&&lucide.createIcons();
+const deco=(b,n)=>(b.insertAdjacentHTML('afterbegin',ico(n)),b);
+/* theme */
+const root=document.documentElement,mq=matchMedia('(prefers-color-scheme:dark)');
+const isDark=()=>S.theme?S.theme=='dark':mq.matches;
+let themeBtn;const theme=()=>{S.theme?root.dataset.theme=S.theme:root.removeAttribute('data-theme');themeBtn.innerHTML=ico(isDark()?'moon':'sun')+(isDark()?'ងងឹត':'ភ្លឺ');draws()};
+const setTheme=t=>{S.theme=t;save();theme()};
+/* navigation */
+const nav=$('nav');[...nav.children].slice(7).forEach(b=>/រក្សាទុក/.test(b.textContent)?deco(b,'save'):b.remove());
+const saveBtn=nav.lastChild;
+['book-open','hand','zap','gamepad-2','clipboard-check','chart-column','lightbulb'].forEach((n,i)=>deco(nav.children[i],n));
+let soundBtn;const sound=()=>{soundBtn.innerHTML=ico(S.sound?'volume-2':'volume-x')+'សំឡេង';draws()};
+soundBtn=btn('',()=>{S.sound=S.sound?0:1;save();sound()});themeBtn=btn('',()=>{setTheme(isDark()?'light':'dark');open('ការកំណត់')});mq.addEventListener('change',theme);
+const count=()=>M.filter(l=>S.st[l[0]]).length,nextI=()=>{const i=M.findIndex(l=>!S.st[l[0]]);return i<0?0:i};
+V['ទំព័រដើម']=v=>{v.innerHTML=`<div class="box"><h3>សួស្តី! មកហាត់វាយអក្សរខ្មែរ</h3><p>បានបញ្ចប់ ${count()}/${M.length} មេរៀន</p><progress value="${count()}" max="${M.length}"></progress></div>`;const b=deco(btn('បន្តរៀន៖ '+M[nextI()][0],()=>lesson(nextI())),'play');b.className='on';v.firstChild.append(b)};
+V['សមិទ្ធផល']=v=>{const acc=S.hist.some(x=>x.a==100);v.innerHTML='<h3>សមិទ្ធផល</h3>'+[['មេរៀនដំបូង',count()>=1],['បញ្ចប់ ១០ មេរៀន',count()>=10],['បញ្ចប់ ២៤ មេរៀន',count()>=24],['វាយត្រូវជាប់គ្នា ៥០',S.bstreak>=50],['វាយត្រូវជាប់គ្នា ១០០',S.bstreak>=100],['ត្រឹមត្រូវ ១០០%',acc],['ល្បឿន ៦០ តួ/នាទី',S.best>=60],['ហាត់ ២០ នាទី',S.time>=1200]].map(([t,ok])=>`<div class="box row">${ico(ok?'trophy':'lock')}${t}</div>`).join('')};
+V['ការកំណត់']=v=>{v.innerHTML='<h3>ការកំណត់</h3><div class="box row">រូបរាង </div><div class="box row">ពិន្ទុអប្បបរមាដើម្បីជាប់ </div>';const t=document.createElement('select');[['','តាមប្រព័ន្ធ'],['light','ភ្លឺ'],['dark','ងងឹត']].forEach(([a,b])=>t.add(new Option(b,a)));t.value=S.theme||'';t.onchange=()=>setTheme(t.value);const m=document.createElement('select');[80,90,95].forEach(n=>m.add(new Option(n+'%',n)));m.value=S.min||90;m.onchange=()=>{S.min=+m.value;save()};v.children[1].append(t);v.children[2].append(m)};
+const mk=(n,i)=>deco(btn(n,()=>open(n)),i);
+nav.prepend(mk('ទំព័រដើម','house'));nav.append(mk('សមិទ្ធផល','trophy'),mk('ការកំណត់','settings'));saveBtn.remove();sound();theme();
+[...nav.children].find(b=>b.textContent.trim()=='គន្លឹះ')?.remove();
+{const page=V['ការកំណត់'];V['ការកំណត់']=v=>{page(v);v.children[1].append(themeBtn);const row=document.createElement('div');row.className='box row';row.append('សំឡេង ',soundBtn);v.append(row);draws()}}
+/* lesson cards */
+const map={'📖':'book-open','⌨️':'keyboard','␣':'space','🔍':'search','⏱️':'timer','🤚':'hand','✋':'hand','🖐️':'hand','📝':'pencil','💬':'message-circle','📄':'file-text','🎈':'gamepad-2','📃':'file','📚':'library','⚡':'zap','🏁':'flag','🔒':'lock','✓':'circle-check'};
+const o0=open;open=n=>{o0(n);$('view').querySelectorAll('.card big,.card em').forEach(e=>{const m=map[e.textContent.trim()];if(m&&window.lucide)e.innerHTML=ico(m)});draws()};
+/* previous / next */
+const bar=$('pg').previousSibling;bar.id='bar';$('kbsec').after($('inp'),$('msg'));
+const isLes=()=>M[idx]&&$('title').textContent==M[idx][0],locked=i=>!S.st[M[i-1][0]]&&!S.st[M[i][0]]&&!S.open.includes(M[i][0]);
+const prev=deco(btn('មុន',()=>lesson(idx-1)),'chevron-left'),nxt=deco(btn('បន្ទាប់',()=>lesson(idx+1)),'chevron-right');
+deco(bar.children[0],'rotate-ccw');deco(bar.children[1],'x');bar.children[0].lastChild.textContent='ចាប់ផ្ដើមឡើងវិញ';bar.children[1].lastChild.textContent='ចាកចេញ';bar.prepend(prev);bar.append(nxt);bar.querySelectorAll('button').forEach(b=>b.title=b.textContent);
+/* stats and streak */
+let streak=0,kp=0;
+show=()=>{const s=stats(),c=(a,b)=>`<span><b>${b}</b>${a}</span>`;const html=c('CPM',s.cpm)+c('WPM',Math.round(hit*12/Math.max(sec(),1)))+c('KPM',Math.round(kp*60/Math.max(sec(),1)))+c('ត្រឹមត្រូវ',s.acc+'%')+c('បញ្ចប់',(T.length?Math.round(P*100/T.length):0)+'%')+c('ចុចត្រូវ',hit)+c('ចុចខុស',miss)+c('ជាប់គ្នា',streak)+(mode=='fall'?c('ពិន្ទុ / ជីវិត',score+' / '+lives):limit?c('វិនាទី',Math.max(0,Math.ceil(limit-sec()))):c('ល្អបំផុត',S.bstreak||0));if($('stat')._h!==html)$('stat').innerHTML=$('stat')._h=html};
+const t0=type;type=s=>{const h0=hit,m0=miss;t0(s);if(miss>m0)streak=0;else if(hit>h0){kp++;streak++;if(streak>(S.bstreak||0)){S.bstreak=streak;save()}}else return;if(run)show();wsHit(miss>m0)};
+const g0=go;go=(...a)=>{streak=kp=0;g0(...a);show();prev.disabled=!isLes()||idx<1;nxt.disabled=!isLes()||!M[idx+1]||locked(idx+1);draws()};
+const e0=end;end=()=>{e0();if(isLes()&&M[idx+1])nxt.disabled=locked(idx+1)};
+/* ===== Typing Workspace: keyboard, finger guide, animated hands ===== */
+const kbw=document.createElement('div');kbw.id='kbw';$('kb').before(kbw);kbw.append($('kb'));
+const NS='http://www.w3.org/2000/svg',svg=(t,c,p)=>{const e=document.createElementNS(NS,t);if(c)e.setAttribute('class',c);p?.append(e);return e};
+const hs=svg('svg',0,kbw);hs.id='hs';hs.setAttribute('aria-hidden','true');
+const syl=document.createElement('div');syl.id='syl';
+let ui={kb:1,hands:1};try{Object.assign(ui,JSON.parse(localStorage['kt-ui']||'{}'))}catch(e){console.warn('ui load',e)}
+const saveUi=()=>{try{localStorage['kt-ui']=JSON.stringify(ui)}catch(e){console.warn('ui save',e)}};
+function build(){const key=k=>`<button class="k${k[0]=='KeyF'||k[0]=='KeyJ'?' home':''}" tabindex="-1" data-c="${k[0]}"><b>${dot(k[1])}</b><small>${dot(k[2])}</small></button>`,
+u=(t,w,c)=>`<div class="k util" style="flex-grow:${w}"${c?` data-c="${c}"`:''}>${t}</div>`,
+sh=(w,side)=>`<button class="k util" tabindex="-1" style="flex-grow:${w}" data-c="Shift" data-side="${side}">Shift</button>`,
+row=a=>`<div class="kr">${a}</div>`,all=a=>a.map(key).join(''),wide=(k,w)=>key(k).replace('<button ',`<button style="flex-grow:${w}" `);
+$('kb').innerHTML=row(all(R[0])+u('⌫',1.8,'Backspace'))+row(u('Tab',1.5)+all(R[1].slice(0,-1))+wide(R[1].at(-1),1.3))+row(u('Caps',1.8)+all(R[2])+u('Enter',2))+row(sh(2.3,'L')+all(R[3])+sh(2.5,'R'))+row(u('Ctrl',1.6)+u('Alt',1.6)+'<button class="k util" tabindex="-1" style="flex-grow:8.4" data-c="Space">ដកឃ្លា</button>'+u('Alt',1.6)+u('Ctrl',1.6))}
+/* the keystroke that types the text at position i */
+const keyAt=i=>{const r=T.slice(i);if(r[0]===' ')return{k:null,sh:false,len:1};let b=null;K.forEach(k=>[1,2].forEach(j=>{if(r.startsWith(k[j])&&(!b||k[j].length>b.len))b={k,sh:j==2,len:k[j].length}}));return b};
+/* every keystroke of the syllable being typed */
+function syllable(){syl.hidden=$('play').hidden||!run;if(syl.hidden)return;let a=0,c='';for(const x of clusters(T)){if(P<a+x.length){c=x;break}a+=x.length}
+let h='';for(let i=a;i<a+c.length;){const k=keyAt(i),n=k?k.len:1,t=!k?dot(T[i]):k.k?(k.sh?'⇧ ':'')+dot(T.substr(i,n)):'ដកឃ្លា';h+=`<i class="${i+n<=P?'done':i<=P?'now':''}">${t}</i>`;i+=n}
+syl.innerHTML=(c&&c!==' '?`<b>${dot(c)}</b>`:'')+h}
+/* hands: fingers 0-3 left (little to index), 4-5 thumbs, 6-9 right (index to little) */
+const hand=[0,1].map(()=>{const g=svg('g','hand',hs),layer=(c,n)=>Array.from({length:n},()=>svg('path',c,g));
+return{o:layer('o',6),f:layer('f',6),e:layer('e',5),n:Array.from({length:5},()=>svg('ellipse','n',g)),a:layer('a',5)}});
+const toN=f=>f<4?f:f+2,press=Array(10).fill(0);
+let cur=null,goal,geo,raf=0,nextF=[];
+const add=(a,b,s=1)=>[a[0]+b[0]*s,a[1]+b[1]*s],p=a=>a[0].toFixed(1)+' '+a[1].toFixed(1);
+function finger(B,T,wb,wt){const l=Math.hypot(T[0]-B[0],T[1]-B[1])||1,u=[(T[0]-B[0])/l,(T[1]-B[1])/l],q=[-u[1],u[0]],S0=add(B,u,-wb*.7),M=add(B,u,l*.52),wm=(wb+wt)*.53;
+const L0=add(S0,q,wb),L1=add(T,q,wt),R1=add(T,q,-wt),R0=add(S0,q,-wb),cap=`C${p(add(L1,u,wt*1.3))} ${p(add(R1,u,wt*1.3))} ${p(R1)}`;
+const side=(s,from)=>add(add(B,u,l*from),q,s*wm);
+return{d:`M${p(L0)}Q${p(add(M,q,wm*1.12))} ${p(L1)}${cap}Q${p(add(M,q,-wm*1.12))} ${p(R0)}Z`,
+edge:`M${p(side(1,.2))}Q${p(add(M,q,wm*1.1))} ${p(L1)}${cap}Q${p(add(M,q,-wm*1.1))} ${p(side(-1,.2))}M${p(add(M,q,wt*.45))}Q${p(add(M,u,wt*.2))} ${p(add(M,q,-wt*.45))}`,
+u}}
+function paint(now){const{pit,row,bases,home,H}=geo;let busy=false;hand.forEach((h,s)=>{const d=s?-1:1,ids=s?[9,8,7,6,5]:[0,1,2,3,4];
+let off=[0,0];ids.forEach((n,j)=>{if(j<4&&nextF.includes(n))off=[(cur[n][0]-home[n][0])*.4,(cur[n][1]-home[n][1])*.4]});
+const B=ids.map(n=>add(bases[n],off)),tips=[];
+ids.forEach((n,j)=>{let tip=cur[n];const t=(now-press[n])/160,down=t>=0&&t<1;if(down){busy=true;tip=[tip[0],tip[1]+Math.sin(t*Math.PI)*row*.14]}
+const th=j==4,f=finger(B[j],tip,pit*(th?.6:j==0?.36:.41),pit*(th?.39:j==0?.27:.31));tips.push(tip);
+h.o[j+1].setAttribute('d',f.d);h.f[j+1].setAttribute('d',f.d);h.e[j].setAttribute('d',f.edge);
+const nail=add(tip,f.u,pit*.04),deg=Math.atan2(f.u[1],f.u[0])*180/Math.PI+90,el=h.n[j];
+for(const[k,v]of[['cx',nail[0]],['cy',nail[1]],['rx',pit*(th?.2:.16)],['ry',pit*(th?.27:.23)],['transform',`rotate(${deg} ${nail[0]} ${nail[1]})`]])el.setAttribute(k,v);
+h.a[j].setAttribute('d',f.d);h.a[j].setAttribute('class','a'+(down?' press':nextF.includes(n)?' next':''))});
+const[b0,b1,b2,b3,t]=B,out=add(b0,[-d*pit*.38,0]),inn=add(b3,[d*pit*.4,0]),wr=Math.max(H+4,b0[1]+row*1.8);
+const palm=`M${p(out)}Q${p(add(b1,[-d*pit*.4,-row*.2]))} ${p(b1)}Q${p(add(b2,[0,-row*.18]))} ${p(b2)}Q${p(add(b2,[d*pit*.6,-row*.1]))} ${p(inn)}C${p(add(inn,[d*pit*.15,row*.55]))} ${p(add(t,[d*pit*.35,-row*.45]))} ${p(add(t,[d*pit*.55,row*.05]))}C${p(add(t,[d*pit*.5,row*.8]))} ${p([b3[0]+d*pit*.25,wr-row*.6])} ${p([b3[0]+d*pit*.25,wr])}L${p([b0[0]+d*pit*.5,wr])}C${p([b0[0]+d*pit*.45,wr-row*.8])} ${p(add(out,[-d*pit*.25,row*1.1]))} ${p(out)}Z`;
+h.o[0].setAttribute('d',palm);h.f[0].setAttribute('d',palm)});return busy}
+function step(now){if(!cur||!geo){raf=0;return}let busy=false;cur.forEach((c,n)=>{for(const k of[0,1]){const g=goal[n][k]-c[k];if(Math.abs(g)>.5){c[k]+=g*.3;busy=true}else c[k]=goal[n][k]}});
+busy=paint(now)||busy;raf=busy?requestAnimationFrame(step):0}
+const kick=()=>{if(geo&&!raf)raf=requestAnimationFrame(step)};
+function hands(){const show=ui.hands&&ui.kb&&!$('play').hidden&&!$('kbsec').hidden;kbw.classList.toggle('hands',!!show);hs.style.display=show?'':'none';if(!show){geo=null;return}
+const o=hs.getBoundingClientRect();if(!o.width){geo=null;return}
+const mid=e=>{const r=e.getBoundingClientRect();return[r.left-o.left+r.width/2,r.top-o.top+r.height*.55]},at=c=>mid($('kb').querySelector(`[data-c="${c}"]`));
+const A=at('KeyA'),F=at('KeyF'),J=at('KeyJ'),Q=at('KeyQ'),sp=at('Space')[1],pit=at('KeyS')[0]-A[0],row=A[1]-Q[1];
+const home=['KeyA','KeyS','KeyD','KeyF',0,0,'KeyJ','KeyK','KeyL','Semicolon'].map((c,n)=>c?at(c):[n==4?F[0]+pit*.95:J[0]-pit*.95,sp]);
+[1,2,-1,7,8,-1].forEach(n=>{if(n>=0)home[n]=add(home[n],[0,-row*(n==2||n==7?.14:.06)])});
+const c=[(A[0]+F[0])/2,(J[0]+home[9][0])/2],depth=[1.55,1.48,1.45,1.62,0,0,1.62,1.45,1.48,1.55];
+const bases=home.map(([x],n)=>n==4?[F[0]+pit*.1,A[1]+row*3]:n==5?[J[0]-pit*.1,A[1]+row*3]:[c[n<5?0:1]+(x-c[n<5?0:1])*.84,A[1]+row*depth[n]]);
+geo={pit,row,home,bases,H:o.height};goal=home.map(v=>[...v]);nextF=[];
+const x=run?next():null;if(x){const f=x.k?x.k[3]:8,n=f==8?5:toN(f);nextF=[n];if(x.k)goal[n]=at(x.k[0]);if(x.sh){const m=f<4?9:0;nextF.push(m);goal[m]=mid($('kb').querySelector(`[data-side=${m?'R':'L'}]`))}}
+cur=cur||goal.map(v=>[...v]);paint(performance.now());kick()}
+let physShift=false;
+kb=()=>{const box=$('kb'),ws=!$('play').hidden;document.body.classList.toggle('ws',ws);if(!box.firstChild)build();
+box.hidden=!ui.kb;box.classList.toggle('sh',shift||physShift);box.querySelectorAll('.hl,.need2').forEach(e=>e.classList.remove('hl','need2'));
+const n=run?next():null;if(n){const e=box.querySelector(`[data-c="${n.k?n.k[0]:'Space'}"]`);e.classList.add('hl');if(n.sh){e.classList.add('need2');box.querySelector(`[data-side=${n.k[3]<4?'R':'L'}]`).classList.add('hl')}
+$('tip').textContent=n.k?`ចុច ${dot(n.k[n.sh?2:1])} ដោយ${FN[n.k[3]]}${n.sh?' + Shift ដៃម្ខាង':''}`:'ចុចដកឃ្លា ដោយមេដៃ'}else if(ws)$('tip').textContent='';
+syllable();hands()};
+/* physical key presses drive the key and finger animations */
+let lastCode='',typedAt=0;
+const release=c=>$('kb').querySelectorAll(c=='ShiftLeft'?'[data-side=L]':c=='ShiftRight'?'[data-side=R]':`[data-c="${c}"]`);
+addEventListener('keydown',e=>{if($('play').hidden||!e.code)return;if(e.key=='Shift'){physShift=true;$('kb').classList.add('sh')}
+lastCode=e.code;typedAt=performance.now();release(e.code).forEach(b=>{b.classList.remove('wrong');b.classList.add('down');clearTimeout(b._t);b._t=setTimeout(()=>b.classList.remove('down','wrong'),170)});
+const k=K.find(k=>k[0]==e.code),n=k?toN(k[3]):e.code=='Space'?5:e.code=='ShiftLeft'?0:e.code=='ShiftRight'?9:-1;if(n>=0){press[n]=typedAt;kick()}},true);
+addEventListener('keyup',e=>{if(e.key=='Shift'){physShift=false;$('kb').classList.toggle('sh',shift)}});
+addEventListener('blur',()=>{physShift=false;$('kb').classList.toggle('sh',shift)});
+function wsHit(bad){if(!bad){syl.classList.remove('miss');return}syl.classList.add('miss');setTimeout(()=>syl.classList.remove('miss'),260);
+if(performance.now()-typedAt<80)release(lastCode).forEach(b=>b.classList.add('wrong'))}
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{cur=null;if(!$('play').hidden)draw();else hands()},120)});
+document.fonts?.ready.then(()=>{cur=null;if(!$('play').hidden)draw()});
+/* pause */
+const pb=btn('⏸',()=>togglePause());pb.id='pause';pb.title='ផ្អាក (Esc)';$('bar').insertBefore(pb,$('bar').querySelector('select'));let held=0;
+togglePause=()=>{if(held){if(start)start+=Date.now()-held;held=0;run=true;timer=setInterval(tick,100)}else{if(!run)return;held=Date.now();run=false;clearInterval(timer)}$('play').classList.toggle('held',!!held);pb.textContent=held?'▶':'⏸';draw()};
+const g1=go;go=(...a)=>{held=0;pb.textContent='⏸';$('play').classList.remove('held');g1(...a)};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&!held&&start&&!$('play').hidden)togglePause()});
+/* ===== Typing Workspace: page layout and top bar ===== */
+{const el=(t,id)=>{const e=document.createElement(t);e.id=id;return e},play=$('play'),bar=$('bar'),oldRow=$('title').parentElement,
+info=el('div','info'),wrap=el('div','playwrap'),foot=el('div','foot'),bubble=el('div','bubble');
+const icon=(b,n,t)=>{b.innerHTML=ico(n);b.title=t;return b};
+const[prevB,restartB,exitB]=bar.children,pauseB=$('pause'),select=bar.querySelector('select'),nextB=bar.lastChild;
+icon(exitB,'arrow-left','ចាកចេញ');icon(prevB,'skip-back','មេរៀនមុន');icon(nextB,'skip-forward','មេរៀនបន្ទាប់');icon(restartB,'rotate-ccw','ចាប់ផ្ដើមឡើងវិញ');
+const tool=(n,t,f)=>icon(btn('',f),n,t);
+const toggle=(key,n,t)=>{const b=tool(n,t,()=>{ui[key]=ui[key]?0:1;saveUi();b.setAttribute('aria-pressed',!!ui[key]);cur=null;kb();draws()});b.setAttribute('aria-pressed',!!ui[key]);return b};
+const snd=tool('volume-2','សំឡេង',()=>{soundBtn.click();icon(snd,S.sound?'volume-2':'volume-x','សំឡេង');draws()});icon(snd,S.sound?'volume-2':'volume-x','សំឡេង');
+const thm=tool('moon','ភ្លឺ / ងងឹត',()=>{setTheme(isDark()?'light':'dark');draws()});
+bar.append(exitB,$('title'),prevB,nextB,restartB,pauseB,toggle('kb','keyboard','បង្ហាញ/លាក់ក្ដារចុច'),toggle('hands','hand','បង្ហាញ/លាក់ដៃ'),snd,thm,select);
+bubble.textContent='ចាប់ផ្ដើមវាយ';$('text').classList.remove('box');wrap.append($('text'),bubble);
+info.append($('msg'));play.prepend(bar,info);play.append($('game'),wrap,syl,$('inp'));
+foot.append($('pg'),$('stat'));$('kbsec').after(foot);oldRow.remove();
+$('text').onclick=()=>{if(!$('inp').disabled)$('inp').focus({preventScroll:true})};
+const d1=draw;draw=()=>{d1();const c=$('text').querySelector('.cur');bubble.hidden=!(run&&!start&&c);if(!bubble.hidden){bubble.style.left=$('text').offsetLeft+c.offsetLeft+'px';bubble.style.top=$('text').offsetTop+c.offsetTop+'px'}};
+draws()}
+}
+open('មេរៀន');
+{const h=document.createElement('button'),m=document.createElement('div');h.textContent='☰';h.setAttribute('aria-label','ម៉ឺនុយ');h.style.cssText='position:absolute;z-index:32;top:calc(env(safe-area-inset-top,0px) + 12px);right:14px;font-size:1.6rem;background:#08356b;color:#fff;border:2px solid #fff';m.hidden=true;m.style.cssText='position:absolute;z-index:31;top:0;left:0;right:0;padding:calc(env(safe-area-inset-top,0px) + 70px) 24px 20px;background:#08356b;box-shadow:0 8px 24px #0006';
+const shut=()=>{m.hidden=true;h.textContent='☰'},enter=()=>{$('splash')?.remove();shut();scrollTo(0,0)},tab=n=>[...document.querySelectorAll('#nav button')].find(b=>(b.lastChild._km??b.textContent)===n)?.click();
+[['ចាប់ផ្តើម','មេរៀន'],['ល្បែងហ្គេម','ហ្គេម'],['តេស្តល្បឿន','តេស្ត'],['វឌ្ឍនភាព','វឌ្ឍនភាព'],['សម្រាប់សាលារៀន']].forEach(([label,n])=>{const b=btn(label,()=>{enter();if(n)return tab(n);const d=document.createElement('dialog');d.style.cssText='border-radius:16px;background:var(--card);color:var(--ink);max-width:340px';d.innerHTML='<h3>សម្រាប់សាលារៀន</h3><p>គ្រូអាចឱ្យសិស្សប្រើវគ្គ និងតេស្តល្បឿន រួចបង្ហាញលទ្ធផលនៅចុងវគ្គ។</p>';d.append(btn('បិទ',()=>d.close()));d.onclose=()=>d.remove();document.body.append(d);d.showModal()});b.style.cssText='display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #ffffff33;color:#fff;padding:10px 0';m.append(b)});
+h.onclick=()=>{m.hidden=!m.hidden;h.textContent=m.hidden?'☰':'✕'};$('gate')&&($('gate').style.paddingRight='64px');document.body.append(m,h)}
+{const D=`មេរៀន|Lessons|Leçons|课程|Bài học|บทเรียน
+ហាត់ម្រាម|Fingers|Doigts|指法|Ngón tay|นิ้วมือ
+ល្បឿន|Speed|Vitesse|速度|Tốc độ|ความเร็ว
+ហ្គេម|Games|Jeux|游戏|Trò chơi|เกม
+តេស្ត|Tests|Tests|测试|Kiểm tra|ทดสอบ
+វឌ្ឍនភាព|Progress|Progrès|进度|Tiến độ|ความคืบหน้า
+គន្លឹះ|Tips|Conseils|技巧|Mẹo|เคล็ดลับ
+រក្សាទុក|Save|Sauver|保存|Lưu|บันทึก
+ចាប់ផ្តើម|Get started|Commencer|开始|Bắt đầu|เริ่มต้น
+ល្បែងហ្គេម|Play games|Jouer|玩游戏|Chơi game|เล่นเกม
+តេស្តល្បឿន|Speed test|Test de vitesse|速度测试|Kiểm tra tốc độ|ทดสอบความเร็ว
+សម្រាប់សាលារៀន|For schools|Pour les écoles|学校版|Cho trường học|สำหรับโรงเรียน
+រៀនវាយអក្សរខ្មែរ|Learn Khmer typing|Apprendre la frappe khmère|学习高棉语打字|Học gõ tiếng Khmer|เรียนพิมพ์ภาษาเขมร
+រៀនវាយអក្សរខ្មែរ ដោយឥតគិតថ្លៃ!|Learn Khmer typing for free!|Apprenez la frappe khmère gratuitement !|免费学高棉语打字！|Học gõ tiếng Khmer miễn phí!|เรียนพิมพ์เขมรฟรี!
+ចាកចេញ|Exit|Quitter|退出|Thoát|ออก
+បន្ត|Continue|Continuer|继续|Tiếp tục|ต่อไป
+បិទ|Close|Fermer|关闭|Đóng|ปิด
+ទំព័រដើម|Home|Accueil|首页|Trang chủ|หน้าแรก
+សមិទ្ធផល|Achievements|Succès|成就|Thành tích|ความสำเร็จ
+ការកំណត់|Settings|Réglages|设置|Cài đặt|ตั้งค่า
+សំឡេង|Sound|Son|声音|Âm thanh|เสียง
+គណនី|Account
+បណ្ណាល័យ|Library`.split('\n').map(r=>r.split('|'));
+let L2=0;const tr=()=>{const w=document.createTreeWalker(document.body,4);let n;while(n=w.nextNode()){if(n.parentElement.closest('script,style,select,#text,#kb,#hands,textarea'))continue;const o=n._km??n.nodeValue,row=D.find(r=>r[0]===o.trim());if(row){n._km=o;const v=row[L2];if(n.nodeValue!==v)n.nodeValue=v}}};
+const s=document.createElement('select');s.setAttribute('aria-label','Language');s.style.cssText='font:inherit;width:100%;margin-top:12px;padding:8px;border-radius:10px';['🌐 ខ្មែរ','🌐 English'].forEach((t,i)=>s.add(new Option(t,i)));s.onchange=()=>{L2=+s.value;tr();try{localStorage['kt-ui']=L2}catch(e){console.warn(e)}};document.querySelector('button[aria-label]').previousSibling.append(s);
+try{L2=+(localStorage['kt-ui']=='1');s.value=L2;tr()}catch(e){console.warn(e)}
+const ob=new MutationObserver(tr);ob.observe($('view'),{childList:true,subtree:true});ob.observe(document.body,{childList:true})}
+
+{/* a physical keyboard is required: computers pass at once, touch devices after a real key press */
+let hw=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const need=document.createElement('div'),inp=$('inp');need.id='need';need.className='box';
+need.innerHTML='⌨️ <b>ត្រូវការក្ដារចុចពិត</b><br>ភ្ជាប់ក្ដារចុច (USB ឬ Bluetooth) ឬប្រើ Laptop/Desktop រួចចុចគ្រាប់អក្សរណាមួយ ដើម្បីចាប់ផ្ដើម។';
+$('text').before(need);inp.inputMode='none';
+const mark=()=>{need.hidden=hw;inp.disabled=!hw};mark();
+addEventListener('keydown',e=>{if(!hw&&/^(Key|Digit|Space)/.test(e.code)){hw=true;mark();e.preventDefault();e.stopImmediatePropagation();inp.focus({preventScroll:true})}},true);
+/* the on-screen keyboard is a guide only */
+$('kb').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;if(b.dataset.c=='Shift'){shift=!shift;return kb()}const k=K.find(k=>k[0]==b.dataset.c);if(k)$('tip').textContent=`${dot(k[1])} / Shift: ${dot(k[2])}`};}
+
+{/* accounts: guest (this device) or Google (synced) */
+const get=k=>{try{return localStorage[k]}catch(e){console.warn(e)}},set=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage[k]=v}catch(e){console.warn(e)}};
+let auth,db,user,ready=false,wait,note='';
+const say=t=>{note=t;const m=$('accmsg');if(m)m.textContent=t};
+const ref=id=>db.collection('users').doc(id);
+const push=()=>ready?ref(user.uid).set({data:JSON.stringify(S),email:user.email,updated:Date.now()}).catch(e=>say('⚠️ រក្សាទុកលើគណនីមិនបាន៖ '+e.code)):Promise.resolve();
+addEventListener('visibilitychange',()=>{if(document.hidden&&ready){clearTimeout(wait);push()}});
+const local=save;save=()=>{local();if(ready){clearTimeout(wait);wait=setTimeout(push,1500)}};
+const merge=o=>{const m={...o,...S},u=k=>[...new Set([...(o[k]||[]),...(S[k]||[])])];for(const k of['lv','open','days'])m[k]=u(k);
+for(const k of['st','bs']){m[k]={...o[k]};for(const i in S[k])m[k][i]=Math.max(+m[k][i]||0,+S[k][i]||0)}
+for(const k of['xp','time','chars','best','bstreak'])m[k]=Math.max(+o[k]||0,+S[k]||0);if((o.hist||[]).length>(S.hist||[]).length)m.hist=o.hist;clean(m)};
+const google=()=>{if(!FIREBASE_CONFIG)return say('ការចូលដោយ Gmail មិនទាន់បានរៀបចំទេ។ សូមមើលឯកសារ SETUP-GMAIL.md');
+if(location.protocol=='file:')return say('ត្រូវដាក់ហ្គេមលើគេហទំព័រ (https) ទើបចូលដោយ Gmail បាន។');
+if(!auth)return say('មិនទាន់ភ្ជាប់បានទេ សូមពិនិត្យអ៊ីនធឺណិត រួចសាកម្ដងទៀត។');
+auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e=>say('⚠️ ចូលមិនបាន៖ '+(e&&(e.code||e.message)||JSON.stringify(e))+''))};
+const out=async()=>{await push();ready=false;clearTimeout(wait);if(auth)await auth.signOut();set('kt-who',null);location.reload()};
+V['គណនី']=v=>{v.innerHTML='<h3>គណនី</h3><div class="box"><p></p><p id="accmsg"></p><div class="row"></div><p id="autosave"></p></div>';const[who,msg]=v.querySelectorAll('p'),row=v.querySelector('.row');
+who.textContent=user?`👤 ${user.displayName||''} (${user.email})`:WHO?'👤 គណនី Gmail (កំពុងភ្ជាប់…)':'👤 អ្នកកំពុងលេងជាភ្ញៀវ (Guest)';msg.textContent=note;v.querySelector('#autosave').textContent=WHO||user?'💾 រក្សាទុកចូលគណនីដោយស្វ័យប្រវត្តិ':'💾 រក្សាទុកស្វ័យប្រវត្តិលើឧបករណ៍នេះ។ ភ្ជាប់ Gmail ដើម្បីរក្សាទុកចូលគណនី។';
+if(WHO||user)row.append(btn('ចាកចេញពីគណនី',out),btn('ទៅមេរៀន',()=>open('មេរៀន')));else{const g=btn('ចូល / បង្កើតគណនីដោយ Gmail',google);g.id='gbtn';g.className='on';const q=btn('លេងជាភ្ញៀវ (Guest)',()=>open('មេរៀន'));q.id='guest';row.append(g,q)}};
+const nb=btn('គណនី',()=>open('គណនី'));nb.insertAdjacentHTML('afterbegin','<i data-lucide="user"></i>');$('nav').insertBefore(nb,$('nav').children[1]);window.lucide&&lucide.createIcons();
+const refresh=()=>{if(!run&&$('play').hidden)open('គណនី')};
+const load=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no({code:'network'});document.head.append(s)});
+if(FIREBASE_CONFIG&&location.protocol!='file:')(async()=>{for(const n of['app','auth','firestore'])await load(`https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-${n}-compat.js`);
+firebase.initializeApp(FIREBASE_CONFIG);auth=firebase.auth();db=firebase.firestore();
+auth.onAuthStateChanged(async u=>{try{if(!u){if(WHO){set('kt-who',null);location.reload()}return}
+const d=await ref(u.uid).get();
+if(u.uid!==WHO){if(!d.exists&&!get('kt:'+u.uid)&&get('kt'))set('kt:'+u.uid,get('kt'));if(!d.exists&&!get('kt-x:'+u.uid)&&get('kt-x'))set('kt-x:'+u.uid,get('kt-x'));set('kt-who',u.uid);return location.reload()}
+if(d.exists){const o=JSON.parse(d.data().data);merge(o);window.ktMergeX?.(o.x)}user=u;ready=true;note='✅ បានភ្ជាប់ វឌ្ឍនភាពរក្សាទុកលើគណនី';save();refresh()}catch(e){say('⚠️ ភ្ជាប់គណនីមិនបាន៖ '+(e.code||e.message))}})})().catch(e=>say('⚠️ ភ្ជាប់មិនបាន៖ '+(e.code||e.message)));
+if(!get('kt-seen')){set('kt-seen','1');open('គណនី')}}
+{const page=open;open=(n,...r)=>Object.hasOwn(V,n)?page(n):nativeOpen.call(window,n,...r)}
+</script><style id="x-style">.x-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}#x-goal{font-weight:700;color:var(--blue);margin:6px 0}#x-res{border:1px solid var(--line);border-radius:16px;width:360px;max-width:92vw}#x-res td{padding:2px 8px}#x-res td+td{text-align:right;font-weight:700}</style>
+<script>
+/* ===== បន្ថែមថ្មី៖ បណ្ណាល័យហ្វឹកហាត់ (កូដចាស់មិនត្រូវបានកែ) ===== */
+{const KX='kt-x'+(WHO?':'+WHO:''),X={rec:{},d:{},min:90,sec:60,gm:10,ga:90},PAGE='បណ្ណាល័យ';
+try{Object.assign(X,JSON.parse(localStorage[KX]||'{}'))}catch(e){console.warn('x load',e)}
+const put=()=>{try{localStorage[KX]=JSON.stringify(X)}catch(e){console.warn('x save',e)}S.x=X;save()},day=(d=new Date)=>d.toLocaleDateString('en-CA');
+const W1='ខ្ញុំ អ្នក គាត់ យើង គេ វា នេះ នោះ មាន មិន បាន ជា នៅ ទៅ មក'.split(' '),W2='សួស្តី អរគុណ សូម ស្រឡាញ់ មិត្តភក្តិ គ្រួសារ សាលារៀន ការងារ សៀវភៅ ម្ហូបអាហារ ទឹក ផ្ទះ ពេលវេលា ថ្ងៃនេះ ថ្ងៃស្អែក'.split(' '),
+PH=['សួស្តីពេលព្រឹក','អរគុណច្រើន','សូមទោស','រីករាយដែលបានជួប','ជួបគ្នាថ្ងៃស្អែក','សូមជួយខ្ញុំផង','មិនអីទេ','សូមអញ្ជើញមក'],
+SE=['តើអ្នកសុខសប្បាយជាទេ?','ថ្ងៃនេះអ្នកទៅណា?','ខ្ញុំកំពុងរៀនវាយអក្សរខ្មែរ។','ខ្ញុំចង់បង្កើនល្បឿនវាយអក្សររបស់ខ្ញុំ។','ការហ្វឹកហាត់ជាប្រចាំអាចជួយឲ្យយើងកាន់តែពូកែ។','ខ្ញុំទៅសាលារៀនរាល់ថ្ងៃ។','ម្តាយរបស់ខ្ញុំធ្វើម្ហូបឆ្ងាញ់ណាស់។','យើងអានសៀវភៅនៅផ្ទះ។'],
+LS=['នៅពេលព្រឹក ខ្ញុំក្រោកពីគេង ហើយរៀបចំខ្លួនទៅសាលារៀនជាមួយមិត្តភក្តិ។','ការអានសៀវភៅរាល់ថ្ងៃ ធ្វើឲ្យយើងមានចំណេះដឹងកាន់តែទូលំទូលាយ។','បើយើងចង់វាយអក្សរឲ្យលឿន យើងត្រូវហ្វឹកហាត់ដោយអត់ធ្មត់ និងយកចិត្តទុកដាក់។'],
+PA=['ប្រទេសកម្ពុជាមានប្រាសាទបុរាណជាច្រើន។ ប្រាសាទអង្គរវត្តជាមោទនភាពរបស់ប្រជាជនខ្មែរ។ រៀងរាល់ឆ្នាំ មានភ្ញៀវទេសចរមកទស្សនាយ៉ាងច្រើន។','គ្រួសាររបស់ខ្ញុំរស់នៅជនបទ។ ឪពុកខ្ញុំធ្វើស្រែ ម្តាយខ្ញុំដាំបន្លែ។ ពេលល្ងាច យើងញ៉ាំបាយជុំគ្នា ហើយនិយាយគ្នាយ៉ាងសប្បាយ។'];
+const mix=a=>[...a].sort(()=>Math.random()-.5),fill=(p,n)=>{let s='';while(s.length<n)s+=(s?' ':'')+mix(p).join(' ');return s},
+cnt=n=>{const a=[];while(a.length<n)a.push(...mix([...W1,...W2]));return a.slice(0,n).join(' ')};
+const C=(id,name,text,o={})=>({id,name,title:'★ '+name,text,limit:0,min:X.min,icon:'📝',...o}),timed=(p,s)=>()=>fill(p,s*9);
+S.x=X;window.ktMergeX=o=>{if(!o)return;for(const id in o.rec){const r=X.rec[id]||{w:0,pass:false};X.rec[id]={w:Math.max(r.w,+o.rec[id].w||0),pass:r.pass||!!o.rec[id].pass}}
+for(const k in o.d){if(!/^\d{4}-\d\d-\d\d$/.test(k))continue;const a=X.d[k]||{},b=o.d[k];X.d[k]=Object.fromEntries(['t','n','w','a'].map(f=>[f,Math.max(+a[f]||0,+b[f]||0)]))}put()};
+/* គន្លឹះ: ចំណងជើង, ជំហាន, ឧទាហរណ៍, លំហាត់ */
+const TIPS=[
+['ការដាក់ម្រាមដៃឲ្យត្រឹមត្រូវ','ម្រាមនីមួយៗមានគ្រាប់របស់វា។|ប្រើមេដៃសម្រាប់ដកឃ្លា។|ចុចរួច ត្រឡប់ម្រាមមកកន្លែងដើម។','ា ស ដ ថ (ដៃឆ្វេង)','ថាស ដាក ហាល កាល'],
+['ទីតាំងជួរដើម','ដាក់ដៃឆ្វេងលើ ា ស ដ ថ។|ដាក់ដៃស្តាំលើ ្ ក ល ើ។|មើលអេក្រង់ កុំមើលដៃ។','ថ និង ហ ជាគ្រាប់ចង្អុល','ថ ហ ថ ហ ដ ក ស ល'],
+['បច្ចេកទេសផ្លាស់ទីម្រាម','ផ្លាស់តែម្រាមដែលត្រូវចុច។|ទុកកដៃឲ្យស្ងៀម។|ចុចស្រាលៗ។','ពីជួរដើមឡើងលើ រួចត្រឡប់មកវិញ','រ ត យ ប ន ម ច វ'],
+['ព្យញ្ជនៈខ្មែរ','អក្សរខ្លះត្រូវចុច Shift។|ប្រើកូនដៃម្ខាងទៀតចុច Shift។|មើលគ្រាប់ដែលភ្លឺ។','ក = គ្រាប់ធម្មតា, គ = Shift','ក ខ គ ឃ ង ច ឆ ជ ឈ ញ'],
+['ស្រៈខ្មែរ','វាយព្យញ្ជនៈមុនជានិច្ច។|បន្ទាប់មកវាយស្រៈ ទោះវាបង្ហាញនៅខាងមុខ។|ស្រៈខ្លះមានគ្រាប់តែមួយ។','ក + េ = កេ','កា កិ កី កុ កូ កេ កែ កោ'],
+['ជើងអក្សរ','វាយព្យញ្ជនៈ។|ចុចសញ្ញាជើង ្ ។|វាយអក្សរដែលជាជើង។','ស + ្ + រ = ស្រ','ស្រី ខ្មែរ ផ្កា ភ្នំ ក្មេង'],
+['សញ្ញាលើអក្សរ','វាយព្យញ្ជនៈ និងស្រៈសិន។|បន្ថែមសញ្ញានៅចុង។|ពិនិត្យ ់ ៉ ៊ ំ ះ ឲ្យច្បាស់។','ច + ា + ស + ់ = ចាស់','ចាស់ ម៉ាក់ ស៊ី ទាំង នេះ'],
+['អក្សរស្មុគស្មាញ','បំបែកពាក្យជាព្យាង្គ។|លំដាប់៖ ព្យញ្ជនៈ ជើង ស្រៈ សញ្ញា។|វាយយឺតៗរហូតស្ទាត់។','ស្រ្តី = ស ្ រ ្ ត ី','ស្រ្តី កញ្ញា សង្គ្រាម ល្ខោន'],
+['បង្កើនភាពត្រឹមត្រូវ','បន្ថយល្បឿនពេលខុសញឹកញាប់។|អានពាក្យទាំងមូលមុនវាយ។|ហាត់ពាក្យដែលខុសម្តងទៀត។','គោលដៅ ៩៥% ឡើង','សូម អរគុណ គ្រួសារ សាលារៀន'],
+['បង្កើនល្បឿន','ត្រឹមត្រូវមុន លឿនក្រោយ។|រក្សាចង្វាក់ស្មើ។|ដំឡើងគោលដៅម្តង ៥ WPM។','១ WPM = ៥ តួ Unicode ក្នុងមួយនាទី','ខ្ញុំ មាន បាន ទៅ មក នៅ ជា'],
+['កំហុសដែលកើតញឹកញាប់','កុំវាយស្រៈមុនព្យញ្ជនៈ។|កុំភ្លេចសញ្ញាជើង ្ ។|កុំច្រឡំ ដ និង ត ក្នុងជើងអក្សរ។','េ ត្រូវវាយក្រោយព្យញ្ជនៈ','មេ ទេ ក្តី ស្តាំ ផ្តល់'],
+['របៀបហាត់រាល់ថ្ងៃ','ហាត់ថ្ងៃละ ១០–១៥ នាទី។|ចាប់ផ្តើមដោយជួរដើម។|បញ្ចប់ដោយតេស្ត ៦០ វិនាទី។','តិចតែទៀងទាត់ ល្អជាងច្រើនម្តងម្កាល','ការហ្វឹកហាត់ជាប្រចាំ']];
+TIPS[11][1]=TIPS[11][1].replace('ថ្ងៃละ','មួយថ្ងៃ');
+let R=null,tab=0,tip=-1;
+const launch=c=>{R=c;go('practice',c.text(),c.title,c.limit)};
+const card=(n,c,fn)=>{const r=X.rec[c.id],b=btn('',fn||(()=>launch(c)));b.className='card'+(r?.pass?' done':'');b.innerHTML=`<b>${n}</b><em>${r?.pass?'✓':''}</em><big>${c.icon}</big><i>${r?.w?r.w+' WPM':''}</i><span></span>`;b.lastChild.textContent=c.name;return b};
+const sect=(v,name,list)=>{const done=list.filter(c=>X.rec[c.id]?.pass).length;v.insertAdjacentHTML('beforeend',`<h3>${name} (${done}/${list.length})</h3><progress value="${done}" max="${list.length}"></progress><div class="row grid"></div>`);list.forEach((c,i)=>v.lastChild.append(card(i+1,c)))};
+const pick2=(label,key,opts,v)=>{const l=document.createElement('label'),s=document.createElement('select');l.textContent=label+' ';opts.forEach(([a,t])=>s.add(new Option(t,a)));s.value=X[key];s.onchange=()=>{X[key]=+s.value;put();open(PAGE)};l.append(s);v.append(l)};
+const acc=[85,90,95,98].map(n=>[n,n+'%']),durations=[[30,'30 វិនាទី'],[60,'1 នាទី'],[120,'2 នាទី'],[300,'5 នាទី']];
+const goals=()=>[10,15,20,25,30,35,40,45,50,60,70,80,90,100].map((w,i)=>C('g'+w,`Level ${i+1}: ${w} WPM`,timed(w<25?W1:w<45?[...W1,...W2]:[...SE,...LS],X.sec),{limit:X.sec,goal:w,icon:'⚡'}));
+const tiers=()=>[['Beginner',10,W1],['Intermediate',20,[...W1,...W2]],['Advanced',35,[...PH,...W2]],['Expert',50,SE],['Master',70,LS],['Extreme',90,PA]].map(([n,w,p])=>C('s'+w,`${n} (${w} WPM)`,timed(p,60),{limit:60,goal:w,icon:'⚡'}));
+const chal=()=>[C('cmax','វាយបានច្រើនបំផុត',timed([...W1,...W2],X.sec),{limit:X.sec,icon:'🏁'}),C('cnoerr','ប្រយោគគ្មានកំហុស',()=>mix(SE).slice(0,3).join(' '),{perfect:1,icon:'📄'}),C('clong','អត្ថបទវែង',()=>PA.join(' '),{icon:'📚'}),C('cacc','Accuracy Challenge',()=>mix(SE).slice(0,4).join(' '),{min:98,icon:'🏁'}),C('c60','តេស្តល្បឿន 60 វិនាទី',timed(SE,60),{limit:60,icon:'⏱️'}),C('c100','100 Words Challenge',()=>cnt(100),{icon:'📝'}),C('cperf','Perfect Typing Challenge',()=>mix(PA)[0],{perfect:1,icon:'🏁'})];
+const chunks=(id,label,a)=>[0,1,2].map(i=>C(id+i,a.slice(i*5,i*5+5).join(' '),()=>fill(a.slice(i*5,i*5+5),60))).concat(C(id+'d','Dynamic Practice '+label,()=>fill(a,120),{icon:'🏁'}));
+const views=[
+v=>{pick2('រយៈពេល','sec',durations,v);pick2('ត្រឹមត្រូវអប្បបរមា','min',acc,v);sect(v,'គោលដៅល្បឿន WPM',goals())},
+v=>{pick2('រយៈពេល','sec',durations,v);pick2('ត្រឹមត្រូវអប្បបរមា','min',acc,v);sect(v,'កម្រិតល្បឿន',tiers());sect(v,'Challenge',chal())},
+v=>{if(tip<0){v.insertAdjacentHTML('beforeend','<h3>គន្លឹះវាយអក្សរខ្មែរ</h3><div class="row grid"></div>');TIPS.forEach((t,i)=>v.lastChild.append(card(i+1,{id:'t'+i,name:t[0],icon:'📖'},()=>{tip=i;open(PAGE)})));return}
+const[n,steps,ex,prac]=TIPS[tip];v.insertAdjacentHTML('beforeend',`<div class="box"><h3>${tip+1}. ${n}</h3><ol>${steps.split('|').map(s=>`<li>${s}</li>`).join('')}</ol><p>ឧទាហរណ៍៖ <b>${ex}</b></p><div class="row"></div></div>`);v.lastChild.lastChild.append(btn('▶ លំហាត់អនុវត្ត',()=>launch(C('t'+tip,n,()=>fill([prac],60)))),btn('← គន្លឹះទាំងអស់',()=>{tip=-1;open(PAGE)}))},
+v=>{sect(v,'Level 1: ពាក្យមូលដ្ឋាន',chunks('wa','1',W1));sect(v,'Level 2: ពាក្យប្រចាំថ្ងៃ',chunks('wb','2',W2));sect(v,'Level 3: ប្រយោគទូទៅ',SE.slice(0,5).map((s,i)=>C('wc'+i,s,()=>s,{icon:'📄'})).concat(C('wcd','Dynamic Practice 3',()=>mix(SE).slice(0,4).join(' '),{icon:'🏁'})));
+sect(v,'វគ្គបន្ថែម',[C('e1','Common Words',()=>cnt(40)),C('e2','Common Phrases',()=>mix(PH).join(' '),{icon:'💬'}),C('e3','Common Sentences',()=>mix(SE).slice(0,5).join(' '),{icon:'📄'}),C('e4','Long Sentences',()=>mix(LS).join(' '),{icon:'📚'}),C('e5','Paragraph Practice',()=>mix(PA).join(' '),{icon:'📚'})])},
+v=>{pick2('គោលដៅពេលហាត់','gm',[5,10,15,30].map(n=>[n,n+' នាទី']),v);pick2('គោលដៅត្រឹមត្រូវ','ga',acc,v);const d=X.d[day()]||{t:0,w:0,a:0,n:0};let streak=0;const q=new Date;if(!X.d[day(q)])q.setDate(q.getDate()-1);while(X.d[day(q)]){streak++;q.setDate(q.getDate()-1)}
+v.insertAdjacentHTML('beforeend',`<div class="box"><h3>ថ្ងៃនេះ</h3><p>⏱️ ${Math.floor(d.t/60)}/${X.gm} នាទី</p><progress value="${d.t}" max="${X.gm*60}"></progress><p>WPM ល្អបំផុត៖ ${d.w} | ត្រឹមត្រូវល្អបំផុត៖ ${d.a}% ${d.a>=X.ga?'✅':''}<br>ចំនួនលំហាត់៖ ${d.n} | 🔥 ជាប់គ្នា ${streak} ថ្ងៃ</p><p>${Object.keys(X.d).sort().slice(-7).map(k=>`${k}: ${Math.ceil(X.d[k].t/60)} នាទី, ${X.d[k].w} WPM`).join('<br>')}</p></div>`);v.lastChild.append(btn('▶ ហាត់ប្រចាំថ្ងៃ',()=>launch(C('daily','ហាត់ប្រចាំថ្ងៃ',timed([...W2,...SE],60),{limit:60,min:X.ga}))))}];
+V[PAGE]=v=>{v.innerHTML='<div class="x-tabs"></div>';['គោលដៅ WPM','ប្រកួតល្បឿន','គន្លឹះវាយ','ពាក្យញឹកញាប់','ហាត់ប្រចាំថ្ងៃ'].forEach((n,i)=>{const b=btn(n,()=>{tab=i;tip=-1;open(PAGE)});if(i==tab)b.className='on';v.firstChild.append(b)});views[tab](v)};
+const nb=btn(PAGE,()=>open(PAGE));nb.insertAdjacentHTML('afterbegin','<i data-lucide="library"></i>');$('nav').append(nb);window.lucide&&lucide.createIcons();
+const bar=document.createElement('p'),res=document.createElement('dialog');bar.id='x-goal';bar.hidden=true;res.id='x-res';$('stat').before(bar);document.body.append(res);
+const mine=()=>R&&$('title').textContent==R.title,wpm=(h,s)=>Math.round(h*12/Math.max(s,1));
+const show0=show;show=()=>{show0();if(bar.hidden||!R)return;const t=`🎯 ${R.goal?`គោលដៅ ${R.goal} WPM | `:''}ឥឡូវ ${wpm(hit,sec())} WPM | ចុចត្រូវ ${Math.floor(hit*100/Math.max(hit+miss,1))}% (ត្រូវការ ≥ ${R.min}%) | កំហុស ${miss}`;if(bar.textContent!=t)bar.textContent=t};
+const go0=go;go=(...a)=>{bar.hidden=!(R&&a[2]==R.title);go0(...a);show()};
+const type0=type;type=s=>{type0(s);if(run&&miss&&mine()&&R.perfect)end()};
+const end0=end;end=()=>{if(!run||!start)return end0();const s=Math.max(1,Math.min(sec(),limit||1e9)),h=hit,m=miss,a=Math.floor(h*100/Math.max(h+m,1)),full=limit?sec()>=limit-.5:P>=T.length;end0();
+const w=wpm(h,s),d=X.d[day()]||{t:0,w:0,a:0,n:0};X.d[day()]={t:d.t+s,n:d.n+1,w:Math.max(d.w,w),a:Math.max(d.a,a)};
+if(!mine()){put();return}const ok=full&&a>=R.min&&(!R.goal||w>=R.goal)&&!(R.perfect&&m),r=X.rec[R.id]||{w:0,pass:false};if(full&&a>=R.min)r.w=Math.max(r.w,w);r.pass=r.pass||ok;X.rec[R.id]=r;put();
+res.innerHTML=`<h3>${ok?'🎉 សម្រេចគោលដៅ':'មិនទាន់សម្រេច សាកម្តងទៀត'}</h3><table>${[['គោលដៅ',(R.goal?R.goal+' WPM, ':'')+'≥'+R.min+'%'],['WPM',w],['ត្រឹមត្រូវ (តាមការចុច)',a+'%'],['តួសរុប',h+m],['តួត្រូវ',h],['តួខុស',m],['ពេលវេលា',Math.round(s)+' វិនាទី'],['Personal Best',r.w+' WPM']].map(([k,x])=>`<tr><td>${k}</td><td>${x}</td></tr>`).join('')}</table><div class="row"></div>`;
+res.lastChild.append(btn('↻ ម្តងទៀត',()=>{res.close();launch(R)}),btn('បណ្ណាល័យ',()=>{res.close();open(PAGE)}));res.showModal()}}
+</script>
+</body></html>
