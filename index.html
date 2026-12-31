@@ -406,15 +406,11 @@ const s=document.createElement('select');s.setAttribute('aria-label','Language')
 try{L2=+(localStorage['kt-ui']=='1');s.value=L2;tr()}catch(e){console.warn(e)}
 const ob=new MutationObserver(tr);ob.observe($('view'),{childList:true,subtree:true});ob.observe(document.body,{childList:true})}
 
-{/* a physical keyboard is required: computers pass at once, touch devices after a real key press */
-let hw=matchMedia('(hover:hover) and (pointer:fine)').matches;
-const need=document.createElement('div'),inp=$('inp');need.id='need';need.className='box';
-need.innerHTML='⌨️ <b>ត្រូវការក្ដារចុចពិត</b><br>ភ្ជាប់ក្ដារចុច (USB ឬ Bluetooth) ឬប្រើ Laptop/Desktop រួចចុចគ្រាប់អក្សរណាមួយ ដើម្បីចាប់ផ្ដើម។';
-$('text').before(need);inp.inputMode='none';
-const mark=()=>{need.hidden=hw;inp.disabled=!hw};mark();
-addEventListener('keydown',e=>{if(!hw&&/^(Key|Digit|Space)/.test(e.code)){hw=true;mark();e.preventDefault();e.stopImmediatePropagation();inp.focus({preventScroll:true})}},true);
-/* the on-screen keyboard is a guide only */
-$('kb').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;if(b.dataset.c=='Shift'){shift=!shift;return kb()}const k=K.find(k=>k[0]==b.dataset.c);if(k)$('tip').textContent=`${dot(k[1])} / Shift: ${dot(k[2])}`};}
+{/* phones type by tapping the on-screen keys or with the phone keyboard; an invisible marker lets its Backspace be seen */
+const inp=$('inp'),Z='\u2063';if(!matchMedia('(pointer:fine)').matches){const typed=inp.oninput,arm=()=>{inp.value=Z;inp.setSelectionRange(1,1)};
+inp.addEventListener('focus',arm);inp.addEventListener('blur',()=>inp.value='');
+inp.oninput=()=>{const v=inp.value;if(!v){back();return arm()}inp.value=v.split(Z).join('');typed();if(document.activeElement==inp)arm()};
+const open_=()=>inp.focus({preventScroll:true}),pk=btn('⌨️ ប្រើក្ដារចុចទូរស័ព្ទ',open_);pk.id='phonekb';pk.style.margin='4px auto';$('text').after(pk);$('text').addEventListener('click',open_)}}
 
 {/* accounts: guest (this device) or Google (synced) */
 const get=k=>{try{return localStorage[k]}catch(e){console.warn(e)}},set=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage[k]=v}catch(e){console.warn(e)}};
